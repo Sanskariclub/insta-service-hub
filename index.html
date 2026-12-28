@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insta Service Hub — Social Media Growth Services</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #16a34a;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 18px 16px; }
+
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 70%, #15803d 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 18px;
+      margin-bottom: 18px;
+    }
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    header p { color: #cbd5e1; font-size: 0.92rem; }
+
+    .badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px;
+    }
+    .badge {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 11px 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .tab-btn.active.ig { background: var(--green); border-color: var(--green); }
+    .tab-btn.active.tg { background: var(--blue); border-color: var(--blue); }
+    .tab-btn.active.yt { background: var(--red); border-color: var(--red); }
+    .tab-btn.active.fb { background: #15803d; border-color: #15803d; }
+
+    .section-title {
+      font-size: 1.05rem;
+      margin: 16px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title span { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .pkg-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.15s ease;
+    }
+    .pkg-card:hover { background: var(--card-hover); border-color: var(--accent); }
+    .pkg-name { font-size: 0.95rem; font-weight: 600; }
+    .pkg-meta { font-size: 0.78rem; color: var(--muted); }
+    .pkg-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .price { font-size: 1.15rem; font-weight: 700; color: #4ade80; }
+
+    .order-btn {
+      border: none;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-green { background: var(--green); }
+    .btn-blue { background: var(--blue); }
+    .btn-red { background: var(--red); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 22px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .info-box code {
+      background: #0f172a;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--accent);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .modal p.sub { font-size: 0.85rem; color: #4ade80; font-weight: 600; margin-bottom: 14px; }
+    .modal label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 5px; }
+    .modal input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--text); font-size: 0.9rem;
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .modal-actions button, .modal-actions a {
+      width: 100%; text-align: center; text-decoration: none;
+      padding: 11px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      border: none; cursor: pointer;
+    }
+    .btn-tg { background: #0284c7; color: #fff; }
+    .btn-copy { background: #334155; color: #fff; }
+    .btn-close { background: transparent; color: var(--muted); border: 1px solid var(--border) !important; }
+    .msg-ok { font-size: 0.8rem; color: #4ade80; text-align: center; margin-top: 6px; display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Insta Service Hub</h1>
+      <p>Fast &amp; reliable Instagram, Telegram, YouTube &amp; Facebook growth services</p>
+      <div class="badges">
+        <span class="badge">Fast Delivery</span>
+        <span class="badge">Safe &amp; Secure</span>
+        <span class="badge">No Password Required</span>
+        <span class="badge">UPI Payments</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn ig active" onclick="openTab('ig', this)">Instagram</button>
+      <button class="tab-btn tg" onclick="openTab('tg', this)">Telegram</button>
+      <button class="tab-btn yt" onclick="openTab('yt', this)">YouTube</button>
+      <button class="tab-btn fb" onclick="openTab('fb', this)">Facebook</button>
+    </div>
+
+    <!-- Instagram -->
+    <div id="tab-ig" class="panel active">
+      <div class="section-title">Instagram Followers <span>High Quality</span></div>
+      <div class="grid">
+        <div class="pkg-card">
+          <div class="pkg-name">100 Followers</div>
+          <div class="pkg-meta">Fast delivery • No password</div>
+          <div class="pkg-bottom">
+            <span class="price">₹39</span>
+            <button class="order-btn btn-green" onclick="openOrder('100 Instagram Followers', 39)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">500 Followers</div>
+          <div class="pkg-meta">Fast delivery • No password</div>
+          <div class="pkg-bottom">
+            <span class="price">₹160</span>
+            <button class="order-btn btn-blue" onclick="openOrder('500 Instagram Followers', 160)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">1000 Followers</div>
+          <div class="pkg-meta">Fast delivery • No password</div>
+          <div class="pkg-bottom">
+            <span class="price">₹290</span>
+            <button class="order-btn btn-red" onclick="openOrder('1000 Instagram Followers', 290)">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Instagram Indian Likes <span>Real Look</span></div>
+      <div class="grid">
+        <div class="pkg-card">
+          <div class="pkg-name">100 Likes</div>
+          <div class="pkg-meta">Instant start</div>
+          <div class="pkg-bottom">
+            <span class="price">₹5</span>
+            <button class="order-btn btn-blue" onclick="openOrder('100 Instagram Indian Likes', 5)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">500 Likes</div>
+          <div class="pkg-meta">Instant start</div>
+          <div class="pkg-bottom">
+            <span class="price">₹20</span>
+            <button class="order-btn btn-blue" onclick="openOrder('500 Instagram Indian Likes', 20)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">1000 Likes</div>
+          <div class="pkg-meta">Fast delivery</div>
+          <div class="pkg-bottom">
+            <span class="price">₹35</span>
+            <button class="order-btn btn-red" onclick="openOrder('1000 Instagram Indian Likes', 35)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">5000 Likes</div>
+          <div class="pkg-meta">Best value pack</div>
+          <div class="pkg-bottom">
+            <span class="price">₹150</span>
+            <button class="order-btn btn-red" onclick="openOrder('5000 Instagram Indian Likes', 150)">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Instagram Reels Views <span>Super Fast</span></div>
+      <div class="grid">
+        <div class="pkg-card">
+          <div class="pkg-name">1,000 Views</div>
+          <div class="pkg-meta">High quality views</div>
+          <div class="pkg-bottom">
+            <span class="price">₹10</span>
+            <button class="order-btn btn-green" onclick="openOrder('1000 Instagram Reels Views', 10)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">5,000 Views</div>
+          <div class="pkg-meta">High quality views</div>
+          <div class="pkg-bottom">
+            <span class="price">₹40</span>
+            <button class="order-btn btn-blue" onclick="openOrder('5000 Instagram Reels Views', 40)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">10,000 Views</div>
+          <div class="pkg-meta">High quality views</div>
+          <div class="pkg-bottom">
+            <span class="price">₹70</span>
+            <button class="order-btn btn-red" onclick="openOrder('10000 Instagram Reels Views', 70)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">50,000 Views</div>
+          <div class="pkg-meta">Best value pack</div>
+          <div class="pkg-bottom">
+            <span class="price">₹190</span>
+            <button class="order-btn btn-red" onclick="openOrder('50000 Instagram Reels Views', 190)">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telegram -->
+    <div id="tab-tg" class="panel">
+      <div class="section-title">Telegram Channel Members <span>Fast Delivery</span></div>
+      <div class="grid">
+        <div class="pkg-card">
+          <div class="pkg-name">500 Members</div>
+          <div class="pkg-meta">Channel / Group</div>
+          <div class="pkg-bottom">
+            <span class="price">₹49</span>
+            <button class="order-btn btn-green" onclick="openOrder('500 Telegram Members', 49)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">1000 Members</div>
+          <div class="pkg-meta">Channel / Group</div>
+          <div class="pkg-bottom">
+            <span class="price">₹89</span>
+            <button class="order-btn btn-blue" onclick="openOrder('1000 Telegram Members', 89)">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YouTube -->
+    <div id="tab-yt" class="panel">
+      <div class="section-title">YouTube Growth <span>Safe &amp; Secure</span></div>
+      <div class="grid">
+        <div class="pkg-card">
+          <div class="pkg-name">1,000 Views</div>
+          <div class="pkg-meta">Fast delivery</div>
+          <div class="pkg-bottom">
+            <span class="price">₹45</span>
+            <button class="order-btn btn-blue" onclick="openOrder('1000 YouTube Views', 45)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">100 Subscribers</div>
+          <div class="pkg-meta">Channel growth</div>
+          <div class="pkg-bottom">
+            <span class="price">₹99</span>
+            <button class="order-btn btn-red" onclick="openOrder('100 YouTube Subscribers', 99)">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facebook -->
+    <div id="tab-fb" class="panel">
+      <div class="section-title">Facebook Page Growth <span>Fast Delivery</span></div>
+      <div class="grid">
+        <div class="pkg-card">
+          <div class="pkg-name">500 Followers</div>
+          <div class="pkg-meta">Page / Profile</div>
+          <div class="pkg-bottom">
+            <span class="price">₹59</span>
+            <button class="order-btn btn-green" onclick="openOrder('500 Facebook Followers', 59)">Order Now</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-name">1000 Followers</div>
+          <div class="pkg-meta">Page / Profile</div>
+          <div class="pkg-bottom">
+            <span class="price">₹99</span>
+            <button class="order-btn btn-blue" onclick="openOrder('1000 Facebook Followers', 99)">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Order Kaise Karein?</strong><br>
+      1. Apna package select karein aur <b>Order Now</b> par click karein.<br>
+      2. Apna public Profile / Reel / Post link daalein.<br>
+      3. Payment UPI par karein: <code id="upiDisplay">yourname@upi</code><br>
+      4. <b>Send Order on Telegram</b> dabakar screenshot ke saath message bhej dein.
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <h2 id="modalPkg">Package</h2>
+      <p class="sub" id="modalPrice">₹0</p>
+
+      <label for="orderLink">Post / Reel / Profile Link</label>
+      <input type="url" id="orderLink" placeholder="https://www.instagram.com/..." />
+
+      <label for="orderUser">Your Name or Telegram Username (Optional)</label>
+      <input type="text" id="orderUser" placeholder="@yourusername" />
+
+      <div class="modal-actions">
+        <button class="btn-tg" onclick="sendToTelegram()">Send Order on Telegram</button>
+        <button class="btn-copy" onclick="copyOrder()">Copy Order Details</button>
+        <button class="btn-close" onclick="closeModal()">Cancel</button>
+      </div>
+      <div class="msg-ok" id="copyMsg">Order details copied!</div>
+    </div>
+  </div>
+
+  <script>
+    // ====== APNI DETAILS YAHAN UPDATE KAREIN ======
+    const TELEGRAM_USERNAME = "YourSupportUsername"; // bina @ ke
+    const UPI_ID = "yourname@upi";
+    // ==============================================
+
+    document.getElementById("upiDisplay").textContent = UPI_ID;
+
+    let currentPkg = "";
+    let currentPrice = 0;
+
+    function openTab(tab, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function openOrder(pkg, price) {
+      currentPkg = pkg;
+      currentPrice = price;
+      document.getElementById("modalPkg").textContent = pkg;
+      document.getElementById("modalPrice").textContent = "Total: ₹" + price + " (UPI: " + UPI_ID + ")";
+      document.getElementById("orderLink").value = "";
+      document.getElementById("copyMsg").style.display = "none";
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function buildOrderText() {
+      const link = document.getElementById("orderLink").value.trim() || "Not provided";
+      const user = document.getElementById("orderUser").value.trim() || "Not provided";
+      return `New Order Request\nService: ${currentPkg}\nAmount: ₹${currentPrice}\nLink: ${link}\nCustomer: ${user}`;
+    }
+
+    function sendToTelegram() {
+      const link = document.getElementById("orderLink").value.trim();
+      if (!link) {
+        alert("Please apna Post / Reel / Profile link daalein.");
+        return;
+      }
+      const text = encodeURIComponent(buildOrderText());
+      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${text}`, "_blank");
+    }
+
+    function copyOrder() {
+      navigator.clipboard.writeText(buildOrderText()).then(() => {
+        document.getElementById("copyMsg").style.display = "block";
+      });
+    }
+
+    // Close modal on outside click
+    document.getElementById("orderModal").addEventListener("click", (e) => {
+      if (e.target.id === "orderModal") closeModal();
+    });
+  </script>
+</body>
+</html>
