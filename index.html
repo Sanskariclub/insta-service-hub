@@ -2,979 +2,528 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insta Service Hub — Professional SMM Panel</title>
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>InstaSMM — Social Media Panel</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface2: #1e2a3a;
-      --text: #f0f4fa;
-      --muted: #8e9eb5;
-      --green: #10b981;
-      --blue: #3b82f6;
-      --red: #ef4444;
-      --purple: #8b5cf6;
-      --orange: #f59e0b;
-      --border: #2a3a4e;
-      --accent: #38bdf8;
-      --shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6);
+      --dark: #25104a;
+      --purple: #7c4dff;
+      --purple-grad: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      --green: #18b85a;
+      --bg: #f1eefc;
+      --card: #ffffff;
+      --text: #1e1338;
+      --muted: #6b6485;
+      --border: #e5dff5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 86px; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--dark); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; position: sticky; top: 0; z-index: 40;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: #9c7cff; }
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .bal-pill {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px; padding: 4px 4px 4px 10px; display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 0.88rem;
+    }
+    .bal-plus {
+      background: var(--purple); color: #fff; border: none; width: 26px; height: 26px;
+      border-radius: 7px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+    .menu-btn {
+      background: #fff; color: var(--purple); border: none; width: 34px; height: 34px;
+      border-radius: 50%; font-size: 1.15rem; font-weight: 800; cursor: pointer;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
+
+    /* Login Screen */
+    .login-card {
+      background: #fff; border-radius: 20px; padding: 26px 20px; margin-top: 32px;
+      box-shadow: 0 12px 30px rgba(37,16,74,0.1); text-align: center;
+    }
+    .login-card h2 { color: var(--dark); margin-bottom: 6px; }
+    .login-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+    .otp-input {
+      width: 100%; padding: 14px; border-radius: 12px; border: 2px solid var(--border);
+      text-align: center; font-size: 1.35rem; font-weight: 700; letter-spacing: 8px; margin-bottom: 12px;
+    }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; display: inline-block; text-decoration: none; text-align: center;
+    }
+    .btn-purple { background: var(--purple-grad); color: #fff; }
+    .btn-tg { background: #0088cc; color: #fff; margin-bottom: 14px; }
+    .err { color: #dc2626; font-size: 0.84rem; margin-top: 8px; min-height: 18px; }
+
+    /* Dashboard Cards */
+    .hero-dark {
+      background: linear-gradient(135deg, #25104a, #3b1c71); color: #fff;
+      border-radius: 18px; padding: 16px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10px;
+      align-items: center; margin-bottom: 12px;
+    }
+    .hero-dark small { color: #c4b5fd; font-size: 0.72rem; display: block; }
+    .hero-dark .uname { font-size: 1rem; font-weight: 800; word-break: break-word; }
+    .stat-box { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-box b { font-size: 1rem; display: block; margin-top: 2px; }
+
+    .bal-card {
+      background: var(--purple-grad); color: #fff; border-radius: 18px; padding: 20px; text-align: center;
+      margin-bottom: 12px; box-shadow: 0 10px 24px rgba(109,40,217,0.28);
+    }
+    .bal-card .amt { font-size: 1.6rem; font-weight: 800; margin: 6px 0 14px; }
+    .bal-actions { display: flex; justify-content: center; gap: 10px; }
+    .bal-actions button {
+      background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 9px 18px;
+      border-radius: 10px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
     }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 40px;
-      line-height: 1.5;
+    .wa-card {
+      background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; border-radius: 18px;
+      padding: 18px; text-align: center; margin-bottom: 14px;
+    }
+    .wa-card h3 { font-size: 1.15rem; margin: 4px 0 10px; }
+    .wa-card a {
+      display: inline-block; background: rgba(255,255,255,0.24); color: #fff; text-decoration: none;
+      padding: 8px 20px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 20px 18px;
+    .card {
+      background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(37,16,74,0.06);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+    .plat-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f6f4ff; color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: #faf9ff; font-size: 0.92rem; color: var(--text);
+    }
+    .minmax-bar {
+      background: var(--purple-grad); color: #fff; text-align: center; font-size: 0.78rem;
+      font-weight: 700; padding: 6px; border-radius: 999px; margin: 10px 0;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #faf9ff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;
+    }
+    .desc-box {
+      background: #f6f4ff; border-radius: 10px; padding: 10px; font-size: 0.8rem;
+      color: #473c66; white-space: pre-line; margin-top: 8px; line-height: 1.5;
     }
 
-    /* ----- HEADER ----- */
-    .hero {
-      background: linear-gradient(145deg, #0f1b2e 0%, #0b0f17 100%);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
+    /* Lists */
+    .order-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px;
+      font-size: 0.84rem; background: #faf9ff;
     }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.15), transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hero h1 i {
-      color: var(--accent);
-      font-size: 1.8rem;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 6px;
-      max-width: 600px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
     .badge {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .badge i {
-      color: var(--accent);
-      font-size: 0.7rem;
-    }
-
-    /* ----- TABS ----- */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 6px;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: 0.2s ease;
-      letter-spacing: 0.3px;
-    }
-
-    .tab-btn i {
-      font-size: 1.4rem;
-      opacity: 0.7;
-    }
-
-    .tab-btn.active.ig {
-      background: linear-gradient(145deg, #059669, #10b981);
-      border-color: #10b981;
-      color: #fff;
-      box-shadow: 0 8px 18px -6px rgba(16, 185, 129, 0.3);
-    }
-
-    .tab-btn.active.tg {
-      background: linear-gradient(145deg, #1d4ed8, #3b82f6);
-      border-color: #3b82f6;
-      color: #fff;
-      box-shadow: 0 8px 18px -6px rgba(59, 130, 246, 0.3);
-    }
-
-    .tab-btn.active.yt {
-      background: linear-gradient(145deg, #b91c1c, #ef4444);
-      border-color: #ef4444;
-      color: #fff;
-      box-shadow: 0 8px 18px -6px rgba(239, 68, 68, 0.3);
-    }
-
-    .tab-btn.active.fb {
-      background: linear-gradient(145deg, #1e40af, #2563eb);
-      border-color: #2563eb;
-      color: #fff;
-      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.3);
-    }
-
-    .tab-btn i {
-      transition: 0.2s;
-    }
-
-    .tab-btn.active i {
-      opacity: 1;
-    }
-
-    /* ----- PANELS & CARDS ----- */
-    .panel {
-      display: none;
-      animation: fade 0.25s ease;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    @keyframes fade {
-      from { opacity: 0.4; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin: 28px 0 14px 0;
-    }
-
-    .section-head h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-head h2 i {
-      color: var(--accent);
-      font-size: 1rem;
-    }
-
-    .section-head span {
-      font-size: 0.75rem;
-      color: var(--muted);
-      background: var(--surface);
-      padding: 4px 12px;
-      border-radius: 100px;
-      border: 1px solid var(--border);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .pkg-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 16px;
-      transition: 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.6);
-    }
-
-    .pkg-card:hover {
-      background: var(--surface2);
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: 0 18px 28px -12px rgba(56, 189, 248, 0.2);
-    }
-
-    .pkg-name {
-      font-weight: 700;
-      font-size: 1.05rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .pkg-name i {
-      color: var(--accent);
-      font-size: 1rem;
-      opacity: 0.8;
-    }
-
-    .pkg-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 6px 0 12px 0;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pkg-meta i {
-      font-size: 0.65rem;
-      margin-right: 4px;
-      color: var(--green);
-    }
-
-    .pkg-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-
-    .price {
-      font-weight: 700;
-      font-size: 1.35rem;
-      color: #4ade80;
-      letter-spacing: -0.02em;
-    }
-
-    .price small {
-      font-size: 0.7rem;
-      font-weight: 400;
-      color: var(--muted);
-      margin-left: 2px;
-    }
-
-    .order-btn {
-      border: none;
-      color: #fff;
-      padding: 8px 18px;
-      border-radius: 100px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--green);
-      box-shadow: 0 6px 12px -6px rgba(16, 185, 129, 0.4);
-    }
-
-    .order-btn:hover {
-      filter: brightness(1.15);
-      transform: scale(1.02);
-    }
-
-    .order-btn i {
-      font-size: 0.7rem;
-    }
-
-    .btn-green { background: var(--green); }
-    .btn-blue { background: var(--blue); }
-    .btn-red { background: var(--red); }
-    .btn-purple { background: var(--purple); }
-    .btn-orange { background: var(--orange); }
-
-    /* ----- INFO / HOW-TO ----- */
-    .info-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px 24px;
-      margin-top: 36px;
-      box-shadow: var(--shadow);
-    }
-
-    .info-panel h3 {
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      color: var(--accent);
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-    }
-
-    .step-item {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      width: 28px;
-      height: 28px;
-      border-radius: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .step-text {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    .step-text code {
-      background: #0b0f17;
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: var(--accent);
-      font-size: 0.8rem;
-    }
-
-    /* ----- MODAL ----- */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 14, 0.85);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      max-width: 460px;
-      width: 100%;
-      padding: 24px 22px;
-      box-shadow: 0 30px 50px -20px #000;
-      animation: slideUp 0.2s ease;
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .modal-header h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-      transition: 0.15s;
-      padding: 0 6px;
-    }
-
-    .modal-close:hover {
-      color: var(--red);
-    }
-
-    .modal-price {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #4ade80;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .modal-price i {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
-    }
-
-    .field input {
-      width: 100%;
-      background: #0b0f17;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.9rem;
-      color: var(--text);
-      outline: none;
-      transition: 0.15s;
-    }
-
-    .field input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .modal-actions button,
-    .modal-actions a {
-      width: 100%;
-      padding: 13px;
-      border-radius: 16px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: 0.15s;
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .btn-tg {
-      background: #0284c7;
-      color: #fff;
-    }
-
-    .btn-tg:hover {
-      background: #0369a1;
-    }
-
-    .btn-copy {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .btn-copy:hover {
-      background: #263449;
-    }
-
-    .btn-cancel {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .btn-cancel:hover {
-      background: rgba(255, 255, 255, 0.02);
-      color: #fff;
-    }
-
-    .copy-feedback {
-      font-size: 0.8rem;
-      color: #4ade80;
-      text-align: center;
-      margin-top: 8px;
-      opacity: 0;
-      transition: 0.2s;
-    }
-
-    .copy-feedback.visible {
-      opacity: 1;
-    }
-
-    /* ----- RESPONSIVE ----- */
-    @media (max-width: 560px) {
-      .hero h1 { font-size: 1.6rem; }
-      .tabs { gap: 6px; }
-      .tab-btn { padding: 10px 4px; font-size: 0.7rem; }
-      .tab-btn i { font-size: 1.1rem; }
-      .grid { grid-template-columns: 1fr; }
-      .modal-box { padding: 18px; }
-      .pkg-bottom { flex-direction: column; align-items: stretch; gap: 12px; }
-      .order-btn { justify-content: center; padding: 10px; }
-    }
-
-    @media (max-width: 400px) {
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-    }
+      padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: #fff;
+    }
+    .b-Pending { background: #d97706; }
+    .b-Processing { background: #2563eb; }
+    .b-Completed { background: #16a34a; }
+    .b-Cancelled { background: #dc2626; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--dark); color: #cbbef0;
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+      padding: 8px 6px 12px; z-index: 45;
+    }
+    .nav-item {
+      background: none; border: none; color: inherit; font-size: 0.72rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav-item.active { color: #fff; }
+    .nav-fab {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--purple);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; margin-top: -26px; border: 4px solid var(--bg);
+      box-shadow: 0 6px 16px rgba(124,77,255,0.4);
+    }
+
+    /* Slide Drawer */
+    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 60; display: none; }
+    .drawer-bg.open { display: block; }
+    .drawer {
+      width: 78%; max-width: 300px; height: 100%; background: #fff; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .drawer-profile {
+      background: var(--dark); color: #fff; border-radius: 14px; padding: 14px;
+    }
+    .drawer-link {
+      padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #faf9ff; font-weight: 600; font-size: 0.9rem; text-align: left; cursor: pointer;
+    }
+    .drawer-footer { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .drawer-footer button, .drawer-footer a {
+      background: var(--dark); color: #fff; border: none; border-radius: 10px; padding: 10px;
+      font-size: 0.78rem; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- HERO HEADER -->
-    <div class="hero">
-      <h1>
-        <i class="fas fa-bolt"></i> Insta Service Hub
-      </h1>
-      <p>Professional SMM panel — fast, secure & affordable growth for Instagram, Telegram, YouTube & Facebook.</p>
-      <div class="badge-row">
-        <span class="badge"><i class="fas fa-check-circle"></i> Fast Delivery</span>
-        <span class="badge"><i class="fas fa-shield-alt"></i> Safe & Secure</span>
-        <span class="badge"><i class="fas fa-lock"></i> No Password Required</span>
-        <span class="badge"><i class="fas fa-mobile-alt"></i> UPI Payments</span>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="logo">Insta<span>SMM</span></div>
+    <div class="top-right hidden" id="topRight">
+      <div class="bal-pill">
+        <span id="topBal">₹0.00</span>
+        <button class="bal-plus" onclick="switchPage('topup')">+</button>
+      </div>
+      <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
+    </div>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div class="wrap" id="loginView">
+    <div class="login-card">
+      <h2>Login with Telegram OTP</h2>
+      <p>Koi phone number ya email nahi. Bas bot se 6-digit OTP lein aur login karein.</p>
+      <a class="btn btn-tg" id="botOtpLink" href="#" target="_blank">1. Get OTP on Telegram Bot</a>
+      <input type="text" maxlength="6" inputmode="numeric" id="otpInput" class="otp-input" placeholder="••••••" />
+      <button class="btn btn-purple" onclick="verifyOtp()">2. Verify &amp; Login</button>
+      <div class="err" id="loginErr"></div>
+    </div>
+  </div>
+
+  <!-- APP VIEW -->
+  <div class="wrap hidden" id="appView">
+
+    <!-- PAGE: NEW ORDER (HOME) -->
+    <div class="page active" id="page-home">
+      <div class="hero-dark">
+        <div>
+          <small>Welcome back,</small>
+          <div class="uname" id="uName">USER</div>
+        </div>
+        <div class="stat-box"><small>Your Orders</small><b id="uOrders">0</b></div>
+        <div class="stat-box"><small>Total Orders</small><b id="tOrders">0</b></div>
+      </div>
+
+      <div class="bal-card">
+        <small>Your Balance:</small>
+        <div class="amt" id="cardBal">₹0.00</div>
+        <div class="bal-actions">
+          <button onclick="switchPage('topup')">Add Balance</button>
+          <button onclick="switchPage('orders')">My Orders</button>
+        </div>
+      </div>
+
+      <div class="wa-card">
+        <small>Join Community</small>
+        <h3>Telegram Updates</h3>
+        <a id="tgChannelLink" href="#" target="_blank">Join Now</a>
+      </div>
+
+      <div class="card">
+        <h3>🛒 New Order</h3>
+        <div class="plat-pills" id="platPills"></div>
+        <input type="text" id="srvSearch" placeholder="🔍 Search service..." oninput="renderServiceDropdown()" />
+
+        <label>Service</label>
+        <select id="srvSelect" onchange="updateOrderCalc()"></select>
+        <div class="desc-box" id="srvDesc"></div>
+
+        <label>Link</label>
+        <input type="url" id="orderLink" placeholder="https://www.instagram.com/..." />
+
+        <label>Quantity</label>
+        <input type="number" id="orderQty" placeholder="Enter quantity" oninput="updateOrderCalc()" />
+        <div class="minmax-bar" id="minMaxBar">Min: 100 - Max: 10000</div>
+
+        <div class="summary-row"><span>Charge</span><span id="chargeTxt">₹0.00</span></div>
+        <div class="summary-row"><span>Your Balance</span><span id="balTxt">₹0.00</span></div>
+
+        <button class="btn btn-purple" onclick="submitOrder()">Submit</button>
+        <div class="err" id="orderMsg"></div>
       </div>
     </div>
 
-    <!-- TABS -->
-    <div class="tabs">
-      <button class="tab-btn ig active" onclick="switchTab('ig', this)">
-        <i class="fab fa-instagram"></i> Instagram
-      </button>
-      <button class="tab-btn tg" onclick="switchTab('tg', this)">
-        <i class="fab fa-telegram-plane"></i> Telegram
-      </button>
-      <button class="tab-btn yt" onclick="switchTab('yt', this)">
-        <i class="fab fa-youtube"></i> YouTube
-      </button>
-      <button class="tab-btn fb" onclick="switchTab('fb', this)">
-        <i class="fab fa-facebook-f"></i> Facebook
-      </button>
-    </div>
-
-    <!-- ========== INSTAGRAM PANEL ========== -->
-    <div id="panel-ig" class="panel active">
-      <div class="section-head">
-        <h2><i class="fab fa-instagram"></i> Instagram Followers</h2>
-        <span>High Quality</span>
-      </div>
-      <div class="grid">
-        <div class="pkg-card">
-          <div class="pkg-name">100 Followers <i class="fas fa-users"></i></div>
-          <div class="pkg-meta"><i class="fas fa-bolt"></i> Fast delivery • No password</div>
-          <div class="pkg-bottom">
-            <span class="price">₹39 <small>only</small></span>
-            <button class="order-btn btn-green" onclick="openOrder('100 Instagram Followers', 39)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">500 Followers <i class="fas fa-users"></i></div>
-          <div class="pkg-meta"><i class="fas fa-bolt"></i> Fast delivery • No password</div>
-          <div class="pkg-bottom">
-            <span class="price">₹160 <small>only</small></span>
-            <button class="order-btn btn-blue" onclick="openOrder('500 Instagram Followers', 160)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">1000 Followers <i class="fas fa-users"></i></div>
-          <div class="pkg-meta"><i class="fas fa-bolt"></i> Fast delivery • No password</div>
-          <div class="pkg-bottom">
-            <span class="price">₹290 <small>only</small></span>
-            <button class="order-btn btn-red" onclick="openOrder('1000 Instagram Followers', 290)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-head">
-        <h2><i class="fas fa-heart"></i> Instagram Indian Likes</h2>
-        <span>Real Look</span>
-      </div>
-      <div class="grid">
-        <div class="pkg-card">
-          <div class="pkg-name">100 Likes <i class="fas fa-heart"></i></div>
-          <div class="pkg-meta"><i class="fas fa-clock"></i> Instant start</div>
-          <div class="pkg-bottom">
-            <span class="price">₹5 <small>only</small></span>
-            <button class="order-btn btn-blue" onclick="openOrder('100 Instagram Indian Likes', 5)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">500 Likes <i class="fas fa-heart"></i></div>
-          <div class="pkg-meta"><i class="fas fa-clock"></i> Instant start</div>
-          <div class="pkg-bottom">
-            <span class="price">₹20 <small>only</small></span>
-            <button class="order-btn btn-blue" onclick="openOrder('500 Instagram Indian Likes', 20)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">1000 Likes <i class="fas fa-heart"></i></div>
-          <div class="pkg-meta"><i class="fas fa-bolt"></i> Fast delivery</div>
-          <div class="pkg-bottom">
-            <span class="price">₹35 <small>only</small></span>
-            <button class="order-btn btn-red" onclick="openOrder('1000 Instagram Indian Likes', 35)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">5000 Likes <i class="fas fa-heart"></i></div>
-          <div class="pkg-meta"><i class="fas fa-fire"></i> Best value pack</div>
-          <div class="pkg-bottom">
-            <span class="price">₹150 <small>only</small></span>
-            <button class="order-btn btn-red" onclick="openOrder('5000 Instagram Indian Likes', 150)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-head">
-        <h2><i class="fas fa-play-circle"></i> Instagram Reels Views</h2>
-        <span>Super Fast</span>
-      </div>
-      <div class="grid">
-        <div class="pkg-card">
-          <div class="pkg-name">1,000 Views <i class="fas fa-eye"></i></div>
-          <div class="pkg-meta"><i class="fas fa-star"></i> High quality views</div>
-          <div class="pkg-bottom">
-            <span class="price">₹10 <small>only</small></span>
-            <button class="order-btn btn-green" onclick="openOrder('1000 Instagram Reels Views', 10)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">5,000 Views <i class="fas fa-eye"></i></div>
-          <div class="pkg-meta"><i class="fas fa-star"></i> High quality views</div>
-          <div class="pkg-bottom">
-            <span class="price">₹40 <small>only</small></span>
-            <button class="order-btn btn-blue" onclick="openOrder('5000 Instagram Reels Views', 40)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">10,000 Views <i class="fas fa-eye"></i></div>
-          <div class="pkg-meta"><i class="fas fa-star"></i> High quality views</div>
-          <div class="pkg-bottom">
-            <span class="price">₹70 <small>only</small></span>
-            <button class="order-btn btn-red" onclick="openOrder('10000 Instagram Reels Views', 70)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">50,000 Views <i class="fas fa-eye"></i></div>
-          <div class="pkg-meta"><i class="fas fa-fire"></i> Best value pack</div>
-          <div class="pkg-bottom">
-            <span class="price">₹190 <small>only</small></span>
-            <button class="order-btn btn-red" onclick="openOrder('50000 Instagram Reels Views', 190)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
+    <!-- PAGE: SERVICES -->
+    <div class="page" id="page-services">
+      <div class="card">
+        <h3>📋 All Services (Rate per 1000)</h3>
+        <div id="servicesList"></div>
       </div>
     </div>
 
-    <!-- ========== TELEGRAM PANEL ========== -->
-    <div id="panel-tg" class="panel">
-      <div class="section-head">
-        <h2><i class="fab fa-telegram-plane"></i> Telegram Channel Members</h2>
-        <span>Fast Delivery</span>
-      </div>
-      <div class="grid">
-        <div class="pkg-card">
-          <div class="pkg-name">500 Members <i class="fas fa-user-plus"></i></div>
-          <div class="pkg-meta"><i class="fas fa-users"></i> Channel / Group</div>
-          <div class="pkg-bottom">
-            <span class="price">₹49 <small>only</small></span>
-            <button class="order-btn btn-green" onclick="openOrder('500 Telegram Members', 49)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">1000 Members <i class="fas fa-user-plus"></i></div>
-          <div class="pkg-meta"><i class="fas fa-users"></i> Channel / Group</div>
-          <div class="pkg-bottom">
-            <span class="price">₹89 <small>only</small></span>
-            <button class="order-btn btn-blue" onclick="openOrder('1000 Telegram Members', 89)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
+    <!-- PAGE: TOP UP -->
+    <div class="page" id="page-topup">
+      <div class="card">
+        <h3>💰 Add Balance (UPI)</h3>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;">
+          1. UPI par payment karein: <b id="upiTxt" style="color:var(--dark);"></b><br>
+          2. Payment screenshot Telegram bot me bhej dein.<br>
+          3. Aapka User ID: <b id="uidTxt" style="color:var(--purple);"></b>
+        </p>
+        <a class="btn btn-tg" id="topupBotLink" href="#" target="_blank" style="margin-top:14px;">Send Screenshot on Bot</a>
       </div>
     </div>
 
-    <!-- ========== YOUTUBE PANEL ========== -->
-    <div id="panel-yt" class="panel">
-      <div class="section-head">
-        <h2><i class="fab fa-youtube"></i> YouTube Growth</h2>
-        <span>Safe & Secure</span>
-      </div>
-      <div class="grid">
-        <div class="pkg-card">
-          <div class="pkg-name">1,000 Views <i class="fas fa-eye"></i></div>
-          <div class="pkg-meta"><i class="fas fa-bolt"></i> Fast delivery</div>
-          <div class="pkg-bottom">
-            <span class="price">₹45 <small>only</small></span>
-            <button class="order-btn btn-blue" onclick="openOrder('1000 YouTube Views', 45)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">100 Subscribers <i class="fas fa-user-check"></i></div>
-          <div class="pkg-meta"><i class="fas fa-chart-line"></i> Channel growth</div>
-          <div class="pkg-bottom">
-            <span class="price">₹99 <small>only</small></span>
-            <button class="order-btn btn-red" onclick="openOrder('100 YouTube Subscribers', 99)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
+    <!-- PAGE: ORDERS -->
+    <div class="page" id="page-orders">
+      <div class="card">
+        <h3>📦 My Orders</h3>
+        <div id="ordersList"></div>
       </div>
     </div>
 
-    <!-- ========== FACEBOOK PANEL ========== -->
-    <div id="panel-fb" class="panel">
-      <div class="section-head">
-        <h2><i class="fab fa-facebook-f"></i> Facebook Page Growth</h2>
-        <span>Fast Delivery</span>
-      </div>
-      <div class="grid">
-        <div class="pkg-card">
-          <div class="pkg-name">500 Followers <i class="fas fa-user-friends"></i></div>
-          <div class="pkg-meta"><i class="fas fa-globe"></i> Page / Profile</div>
-          <div class="pkg-bottom">
-            <span class="price">₹59 <small>only</small></span>
-            <button class="order-btn btn-green" onclick="openOrder('500 Facebook Followers', 59)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-        <div class="pkg-card">
-          <div class="pkg-name">1000 Followers <i class="fas fa-user-friends"></i></div>
-          <div class="pkg-meta"><i class="fas fa-globe"></i> Page / Profile</div>
-          <div class="pkg-bottom">
-            <span class="price">₹99 <small>only</small></span>
-            <button class="order-btn btn-blue" onclick="openOrder('1000 Facebook Followers', 99)">
-              <i class="fas fa-shopping-cart"></i> Order
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- INFO / HOW TO ORDER -->
-    <div class="info-panel">
-      <h3><i class="fas fa-question-circle"></i> How to place an order?</h3>
-      <div class="steps">
-        <div class="step-item">
-          <div class="step-num">1</div>
-          <div class="step-text">Choose your package & click <strong>Order</strong>.</div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">2</div>
-          <div class="step-text">Enter your public Profile / Reel / Post link.</div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">3</div>
-          <div class="step-text">Pay via UPI: <code id="upiDisplay">yourname@upi</code></div>
-        </div>
-        <div class="step-item">
-          <div class="step-num">4</div>
-          <div class="step-text">Click <strong>Send on Telegram</strong> with screenshot.</div>
-        </div>
+    <!-- PAGE: SUPPORT -->
+    <div class="page" id="page-support">
+      <div class="card">
+        <h3>🎧 Support</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
+          Order issue ya refund ke liye direct Telegram par message karein—turant reply milega.
+        </p>
+        <a class="btn btn-tg" id="supportLink" href="#" target="_blank">Contact Support on Telegram</a>
       </div>
     </div>
   </div>
 
-  <!-- ORDER MODAL -->
-  <div class="modal-overlay" id="orderModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="modalPkgName">Package</h2>
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-      </div>
-      <div class="modal-price" id="modalPriceDisplay">
-        ₹0 <i>| UPI: <span id="modalUpi">yourname@upi</span></i>
-      </div>
+  <!-- Bottom Nav -->
+  <div class="bottom-nav hidden" id="bottomNav">
+    <button class="nav-item" data-p="services" onclick="switchPage('services')"><span>☰</span>Services</button>
+    <button class="nav-item" data-p="topup" onclick="switchPage('topup')"><span>👛</span>Top Up</button>
+    <button class="nav-item active" data-p="home" onclick="switchPage('home')"><div class="nav-fab">＋</div>New order</button>
+    <button class="nav-item" data-p="orders" onclick="switchPage('orders')"><span>📦</span>Orders</button>
+    <button class="nav-item" data-p="support" onclick="switchPage('support')"><span>🎧</span>Support</button>
+  </div>
 
-      <div class="field">
-        <label><i class="fas fa-link"></i> Post / Reel / Profile Link</label>
-        <input type="url" id="orderLink" placeholder="https://www.instagram.com/p/..." />
+  <!-- Side Drawer -->
+  <div class="drawer-bg" id="drawerBg" onclick="if(event.target.id==='drawerBg')toggleDrawer(false)">
+    <div class="drawer">
+      <div class="drawer-profile">
+        <div style="font-weight:800;font-size:1rem;" id="dName">User</div>
+        <div style="font-size:0.78rem;color:#c4b5fd;" id="dId">ID: 0</div>
       </div>
-
-      <div class="field">
-        <label><i class="fas fa-user"></i> Your Name or Telegram Username (Optional)</label>
-        <input type="text" id="orderUser" placeholder="@yourusername" />
+      <div class="summary-row" style="margin:4px 0;"><span>Balance</span><span id="dBal">₹0.00</span></div>
+      <button class="drawer-link" onclick="switchPage('topup');toggleDrawer(false)">Add funds</button>
+      <button class="drawer-link" onclick="switchPage('home');toggleDrawer(false)">New order</button>
+      <button class="drawer-link" onclick="switchPage('orders');toggleDrawer(false)">Orders</button>
+      <button class="drawer-link" onclick="switchPage('services');toggleDrawer(false)">Services</button>
+      <button class="drawer-link" onclick="switchPage('support');toggleDrawer(false)">Support</button>
+      <div class="drawer-footer">
+        <a id="dTgLink" href="#" target="_blank">Telegram</a>
+        <button onclick="logout()">Logout</button>
       </div>
-
-      <div class="modal-actions">
-        <button class="btn-tg" onclick="sendOrderTelegram()">
-          <i class="fab fa-telegram-plane"></i> Send Order on Telegram
-        </button>
-        <button class="btn-copy" onclick="copyOrderDetails()">
-          <i class="fas fa-copy"></i> Copy Order Details
-        </button>
-        <button class="btn-cancel" onclick="closeModal()">
-          Cancel
-        </button>
-      </div>
-      <div class="copy-feedback" id="copyFeedback">✓ Order details copied to clipboard</div>
     </div>
   </div>
 
   <script>
-    // ====== CONFIGURATION (UPDATE THESE) ======
-    const TELEGRAM_USERNAME = 'YourSupportUsername'; // without @
-    const UPI_ID = 'yourname@upi';
-    // ==========================================
+    // ====== APNI DETAILS YAHAN UPDATE KAREIN ======
+    const API_URL      = "https://gamechngrz.shop/smm_api.php";
+    const BOT_USERNAME = "YOUR_BOT_USERNAME"; // bina @ ke
+    const SUPPORT_USER = "YourSupportUsername"; // bina @ ke
+    const UPI_ID       = "yourname@upi";
+    // ==============================================
 
-    // Set UPI display everywhere
-    document.getElementById('upiDisplay').textContent = UPI_ID;
-    document.getElementById('modalUpi').textContent = UPI_ID;
+    document.getElementById("botOtpLink").href = `https://t.me/${BOT_USERNAME}?start=login`;
+    document.getElementById("topupBotLink").href = `https://t.me/${BOT_USERNAME}`;
+    document.getElementById("tgChannelLink").href = `https://t.me/${SUPPORT_USER}`;
+    document.getElementById("supportLink").href = `https://t.me/${SUPPORT_USER}`;
+    document.getElementById("dTgLink").href = `https://t.me/${SUPPORT_USER}`;
+    document.getElementById("upiTxt").textContent = UPI_ID;
 
-    let currentPackage = '';
-    let currentPrice = 0;
+    let token = localStorage.getItem("smm_token") || "";
+    let services = [];
+    let activePlat = "All";
+    let userBal = 0;
 
-    // Tab switching
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('panel-' + tabId).classList.add('active');
-      btn.classList.add('active');
+    async function api(action, body = {}) {
+      body.token = token;
+      const res = await fetch(`${API_URL}?action=${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      return res.json();
     }
 
-    // Open order modal
-    function openOrder(pkgName, price) {
-      currentPackage = pkgName;
-      currentPrice = price;
-      document.getElementById('modalPkgName').textContent = pkgName;
-      document.getElementById('modalPriceDisplay').innerHTML =
-        `₹${price} <i>| UPI: <span id="modalUpi">${UPI_ID}</span></i>`;
-      document.getElementById('orderLink').value = '';
-      document.getElementById('orderUser').value = '';
-      document.getElementById('copyFeedback').classList.remove('visible');
-      document.getElementById('orderModal').classList.add('show');
-    }
-
-    // Close modal
-    function closeModal() {
-      document.getElementById('orderModal').classList.remove('show');
-    }
-
-    // Build order text
-    function getOrderText() {
-      const link = document.getElementById('orderLink').value.trim() || 'Not provided';
-      const user = document.getElementById('orderUser').value.trim() || 'Not provided';
-      return `🛒 New Order Request\n📦 Service: ${currentPackage}\n💰 Amount: ₹${currentPrice}\n🔗 Link: ${link}\n👤 Customer: ${user}\n📱 UPI: ${UPI_ID}`;
-    }
-
-    // Send via Telegram
-    function sendOrderTelegram() {
-      const link = document.getElementById('orderLink').value.trim();
-      if (!link) {
-        alert('Please enter your Post / Reel / Profile link.');
+    async function verifyOtp() {
+      const otp = document.getElementById("otpInput").value.trim();
+      document.getElementById("loginErr").textContent = "";
+      const r = await api("verify_otp", { otp });
+      if (!r.ok) {
+        document.getElementById("loginErr").textContent = r.error || "Login failed.";
         return;
       }
-      const text = encodeURIComponent(getOrderText());
-      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${text}`, '_blank');
+      token = r.token;
+      localStorage.setItem("smm_token", token);
+      initApp();
     }
 
-    // Copy to clipboard
-    function copyOrderDetails() {
-      const text = getOrderText();
-      navigator.clipboard.writeText(text).then(() => {
-        const feedback = document.getElementById('copyFeedback');
-        feedback.classList.add('visible');
-        setTimeout(() => feedback.classList.remove('visible'), 2200);
-      }).catch(() => {
-        alert('Could not copy. Please copy manually.');
-      });
+    async function initApp() {
+      if (!token) {
+        document.getElementById("loginView").classList.remove("hidden");
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("topRight").classList.add("hidden");
+        document.getElementById("bottomNav").classList.add("hidden");
+        return;
+      }
+      const me = await api("me");
+      if (!me.ok) {
+        localStorage.removeItem("smm_token");
+        token = "";
+        initApp();
+        return;
+      }
+
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("topRight").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+
+      const u = me.user;
+      userBal = u.balance;
+      const balStr = "₹" + u.balance.toFixed(2);
+      document.getElementById("uName").textContent = u.name;
+      document.getElementById("uOrders").textContent = u.my_orders;
+      document.getElementById("tOrders").textContent = u.total_orders;
+      document.getElementById("topBal").textContent = balStr;
+      document.getElementById("cardBal").textContent = balStr;
+      document.getElementById("balTxt").textContent = balStr;
+      document.getElementById("dBal").textContent = balStr;
+      document.getElementById("dName").textContent = u.name;
+      document.getElementById("dId").textContent = "ID: " + u.user_id;
+      document.getElementById("uidTxt").textContent = u.user_id;
+
+      renderOrders(me.orders || []);
+
+      if (!services.length) {
+        const sr = await api("services");
+        services = sr.services || [];
+        renderPlatforms();
+        renderServiceDropdown();
+        renderServicesList();
+      }
     }
 
-    // Close modal on overlay click
-    document.getElementById('orderModal').addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeModal();
-    });
+    function renderPlatforms() {
+      const plats = ["All", ...new Set(services.map(s => s.platform))];
+      document.getElementById("platPills").innerHTML = plats.map(p =>
+        `<button class="pill ${p === activePlat ? 'active' : ''}" onclick="setPlat('${p}')">${p}</button>`
+      ).join("");
+    }
 
-    // Escape key closes modal
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+    function setPlat(p) {
+      activePlat = p;
+      renderPlatforms();
+      renderServiceDropdown();
+    }
+
+    function renderServiceDropdown() {
+      const q = document.getElementById("srvSearch").value.toLowerCase();
+      const filtered = services.filter(s =>
+        (activePlat === "All" || s.platform === activePlat) &&
+        (s.name.toLowerCase().includes(q) || s.platform.toLowerCase().includes(q))
+      );
+      const sel = document.getElementById("srvSelect");
+      sel.innerHTML = filtered.map(s =>
+        `<option value="${s.id}">[${s.platform}] ${s.name} — ₹${s.rate}/1K</option>`
+      ).join("");
+      updateOrderCalc();
+    }
+
+    function updateOrderCalc() {
+      const sid = document.getElementById("srvSelect").value;
+      const srv = services.find(s => s.id === sid);
+      if (!srv) return;
+      document.getElementById("srvDesc").textContent = srv.desc;
+      document.getElementById("minMaxBar").textContent = `Min: ${srv.min} - Max: ${srv.max}`;
+      const qty = parseInt(document.getElementById("orderQty").value) || 0;
+      const charge = (qty / 1000) * srv.rate;
+      document.getElementById("chargeTxt").textContent = "₹" + charge.toFixed(2);
+    }
+
+    async function submitOrder() {
+      const sid = document.getElementById("srvSelect").value;
+      const link = document.getElementById("orderLink").value.trim();
+      const qty = parseInt(document.getElementById("orderQty").value) || 0;
+      const msgEl = document.getElementById("orderMsg");
+      msgEl.style.color = "#dc2626";
+      msgEl.textContent = "Placing order...";
+
+      const r = await api("order", { service_id: sid, link, quantity: qty });
+      if (!r.ok) {
+        msgEl.textContent = r.error || "Order failed.";
+        return;
+      }
+      msgEl.style.color = "#16a34a";
+      msgEl.textContent = `Order #${r.order_id} placed! Deducted ₹${r.charge}`;
+      document.getElementById("orderLink").value = "";
+      document.getElementById("orderQty").value = "";
+      initApp();
+    }
+
+    function renderServicesList() {
+      document.getElementById("servicesList").innerHTML = services.map(s => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;font-weight:700;">
+            <span>${s.platform} — ${s.name}</span>
+            <span style="color:var(--purple);">₹${s.rate}/1K</span>
+          </div>
+          <div style="color:var(--muted);margin-top:4px;font-size:0.78rem;">Min: ${s.min} | Max: ${s.max}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderOrders(list) {
+      const el = document.getElementById("ordersList");
+      if (!list.length) { el.innerHTML = "<p style='color:var(--muted);font-size:0.86rem;'>Abhi koi order nahi hai.</p>"; return; }
+      el.innerHTML = list.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>#${o.id} — ${o.service_name}</b>
+            <span class="badge b-${o.status}">${o.status}</span>
+          </div>
+          <div style="color:var(--muted);margin-top:4px;">Qty: ${o.quantity} • ₹${Number(o.charge).toFixed(2)}</div>
+        </div>
+      `).join("");
+    }
+
+    function switchPage(p) {
+      document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
+      document.getElementById("page-" + p).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.p === p));
+      window.scrollTo(0, 0);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("drawerBg").classList.toggle("open", open);
+    }
+
+    async function logout() {
+      await api("logout");
+      localStorage.removeItem("smm_token");
+      token = "";
+      toggleDrawer(false);
+      initApp();
+    }
+
+    initApp();
   </script>
 </body>
 </html>
