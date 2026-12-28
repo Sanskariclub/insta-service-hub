@@ -19,7 +19,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 86px; }
 
-    /* Top Bar */
     .topbar {
       background: var(--dark); color: #fff;
       display: flex; align-items: center; justify-content: space-between;
@@ -37,6 +36,10 @@
       background: var(--purple); color: #fff; border: none; width: 26px; height: 26px;
       border-radius: 7px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
+    .login-top-btn {
+      background: var(--purple); color: #fff; border: none; border-radius: 9px;
+      padding: 7px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
     .menu-btn {
       background: #fff; color: var(--purple); border: none; width: 34px; height: 34px;
       border-radius: 50%; font-size: 1.15rem; font-weight: 800; cursor: pointer;
@@ -44,26 +47,15 @@
 
     .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
 
-    /* Login Screen */
-    .login-card {
-      background: #fff; border-radius: 20px; padding: 26px 20px; margin-top: 32px;
-      box-shadow: 0 12px 30px rgba(37,16,74,0.1); text-align: center;
-    }
-    .login-card h2 { color: var(--dark); margin-bottom: 6px; }
-    .login-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
-    .otp-input {
-      width: 100%; padding: 14px; border-radius: 12px; border: 2px solid var(--border);
-      text-align: center; font-size: 1.35rem; font-weight: 700; letter-spacing: 8px; margin-bottom: 12px;
-    }
     .btn {
       width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 0.95rem;
       font-weight: 700; cursor: pointer; display: inline-block; text-decoration: none; text-align: center;
     }
     .btn-purple { background: var(--purple-grad); color: #fff; }
-    .btn-tg { background: #0088cc; color: #fff; margin-bottom: 14px; }
+    .btn-tg { background: #0088cc; color: #fff; margin-bottom: 12px; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); margin-top: 8px; }
     .err { color: #dc2626; font-size: 0.84rem; margin-top: 8px; min-height: 18px; }
 
-    /* Dashboard Cards */
     .hero-dark {
       background: linear-gradient(135deg, #25104a, #3b1c71); color: #fff;
       border-radius: 18px; padding: 16px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10px;
@@ -89,7 +81,7 @@
       background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; border-radius: 18px;
       padding: 18px; text-align: center; margin-bottom: 14px;
     }
-    .wa-card h3 { font-size: 1.15rem; margin: 4px 0 10px; }
+    .wa-card h3 { font-size: 1.12rem; margin: 4px 0 10px; }
     .wa-card a {
       display: inline-block; background: rgba(255,255,255,0.24); color: #fff; text-decoration: none;
       padding: 8px 20px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
@@ -127,20 +119,16 @@
       color: #473c66; white-space: pre-line; margin-top: 8px; line-height: 1.5;
     }
 
-    /* Lists */
     .order-item {
       border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px;
       font-size: 0.84rem; background: #faf9ff;
     }
-    .badge {
-      padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: #fff;
-    }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: #fff; }
     .b-Pending { background: #d97706; }
     .b-Processing { background: #2563eb; }
     .b-Completed { background: #16a34a; }
     .b-Cancelled { background: #dc2626; }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--dark); color: #cbbef0;
       display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
@@ -158,16 +146,33 @@
       box-shadow: 0 6px 16px rgba(124,77,255,0.4);
     }
 
-    /* Slide Drawer */
+    /* OTP Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 8, 30, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 70;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 20px; padding: 22px 18px; width: 100%; max-width: 390px;
+      text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+    .bonus-pill {
+      display: inline-block; background: #dcfce7; color: #15803d; font-weight: 700;
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .otp-input {
+      width: 100%; padding: 13px; border-radius: 12px; border: 2px solid var(--border);
+      text-align: center; font-size: 1.35rem; font-weight: 700; letter-spacing: 8px; margin-bottom: 12px;
+    }
+
+    /* Drawer */
     .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 60; display: none; }
     .drawer-bg.open { display: block; }
     .drawer {
       width: 78%; max-width: 300px; height: 100%; background: #fff; padding: 16px;
       display: flex; flex-direction: column; gap: 10px;
     }
-    .drawer-profile {
-      background: var(--dark); color: #fff; border-radius: 14px; padding: 14px;
-    }
+    .drawer-profile { background: var(--dark); color: #fff; border-radius: 14px; padding: 14px; }
     .drawer-link {
       padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
       background: #faf9ff; font-weight: 600; font-size: 0.9rem; text-align: left; cursor: pointer;
@@ -188,8 +193,9 @@
   <!-- Top Bar -->
   <div class="topbar">
     <div class="logo">Insta<span>SMM</span></div>
-    <div class="top-right hidden" id="topRight">
-      <div class="bal-pill">
+    <div class="top-right">
+      <button class="login-top-btn" id="loginTopBtn" onclick="openAuthModal()">Signup (₹20 Free)</button>
+      <div class="bal-pill hidden" id="balPill">
         <span id="topBal">₹0.00</span>
         <button class="bal-plus" onclick="switchPage('topup')">+</button>
       </div>
@@ -197,34 +203,22 @@
     </div>
   </div>
 
-  <!-- LOGIN VIEW -->
-  <div class="wrap" id="loginView">
-    <div class="login-card">
-      <h2>Login with Telegram OTP</h2>
-      <p>Koi phone number ya email nahi. Bas bot se 6-digit OTP lein aur login karein.</p>
-      <a class="btn btn-tg" id="botOtpLink" href="#" target="_blank">1. Get OTP on Telegram Bot</a>
-      <input type="text" maxlength="6" inputmode="numeric" id="otpInput" class="otp-input" placeholder="••••••" />
-      <button class="btn btn-purple" onclick="verifyOtp()">2. Verify &amp; Login</button>
-      <div class="err" id="loginErr"></div>
-    </div>
-  </div>
-
-  <!-- APP VIEW -->
-  <div class="wrap hidden" id="appView">
+  <!-- APP VIEW (Directly visible without login) -->
+  <div class="wrap">
 
     <!-- PAGE: NEW ORDER (HOME) -->
     <div class="page active" id="page-home">
       <div class="hero-dark">
         <div>
-          <small>Welcome back,</small>
-          <div class="uname" id="uName">USER</div>
+          <small id="greetSmall">Welcome,</small>
+          <div class="uname" id="uName">Guest</div>
         </div>
         <div class="stat-box"><small>Your Orders</small><b id="uOrders">0</b></div>
         <div class="stat-box"><small>Total Orders</small><b id="tOrders">0</b></div>
       </div>
 
       <div class="bal-card">
-        <small>Your Balance:</small>
+        <small id="balLabel">Signup &amp; Get ₹20 Free Bonus</small>
         <div class="amt" id="cardBal">₹0.00</div>
         <div class="bal-actions">
           <button onclick="switchPage('topup')">Add Balance</button>
@@ -257,7 +251,7 @@
         <div class="summary-row"><span>Charge</span><span id="chargeTxt">₹0.00</span></div>
         <div class="summary-row"><span>Your Balance</span><span id="balTxt">₹0.00</span></div>
 
-        <button class="btn btn-purple" onclick="submitOrder()">Submit</button>
+        <button class="btn btn-purple" onclick="submitOrder()">Submit Order</button>
         <div class="err" id="orderMsg"></div>
       </div>
     </div>
@@ -270,16 +264,24 @@
       </div>
     </div>
 
-    <!-- PAGE: TOP UP -->
+    <!-- PAGE: TOP UP (Direct Screenshot Upload) -->
     <div class="page" id="page-topup">
       <div class="card">
         <h3>💰 Add Balance (UPI)</h3>
-        <p style="font-size:0.88rem;color:var(--muted);line-height:1.6;">
-          1. UPI par payment karein: <b id="upiTxt" style="color:var(--dark);"></b><br>
-          2. Payment screenshot Telegram bot me bhej dein.<br>
-          3. Aapka User ID: <b id="uidTxt" style="color:var(--purple);"></b>
+        <p style="font-size:0.86rem;color:var(--muted);line-height:1.6;">
+          1. Is UPI ID par payment karein: <b id="upiTxt" style="color:var(--dark);"></b><br>
+          2. Neeche amount aur payment screenshot upload karke bhej dein.<br>
+          3. Aapka User ID: <b id="uidTxt" style="color:var(--purple);">-</b>
         </p>
-        <a class="btn btn-tg" id="topupBotLink" href="#" target="_blank" style="margin-top:14px;">Send Screenshot on Bot</a>
+
+        <label>Amount Paid (₹)</label>
+        <input type="number" id="fundAmount" placeholder="e.g. 50, 100, 200" min="1" />
+
+        <label>Payment Screenshot (Image)</label>
+        <input type="file" id="fundFile" accept="image/*" />
+
+        <button class="btn btn-purple" style="margin-top:14px;" onclick="uploadScreenshot()">Submit Payment Screenshot</button>
+        <div class="err" id="fundMsg"></div>
       </div>
     </div>
 
@@ -296,15 +298,29 @@
       <div class="card">
         <h3>🎧 Support</h3>
         <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
-          Order issue ya refund ke liye direct Telegram par message karein—turant reply milega.
+          Order issue ya refund ke liye direct Telegram par message karein.
         </p>
         <a class="btn btn-tg" id="supportLink" href="#" target="_blank">Contact Support on Telegram</a>
       </div>
     </div>
   </div>
 
+  <!-- OTP Signup/Login Modal -->
+  <div class="modal-bg" id="authModal" onclick="if(event.target.id==='authModal')closeAuthModal()">
+    <div class="modal-card">
+      <span class="bonus-pill">🎁 ₹20 Free Signup Bonus</span>
+      <h2 style="margin-bottom:6px;color:var(--dark);">Signup / Login with OTP</h2>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Telegram bot se 6-digit OTP lein aur yahan enter karein.</p>
+      <a class="btn btn-tg" id="botOtpLink" href="#" target="_blank">1. Get OTP on Telegram Bot</a>
+      <input type="text" maxlength="6" inputmode="numeric" id="otpInput" class="otp-input" placeholder="••••••" />
+      <button class="btn btn-purple" onclick="verifyOtp()">2. Verify &amp; Continue</button>
+      <button class="btn btn-outline" onclick="closeAuthModal()">Cancel</button>
+      <div class="err" id="loginErr"></div>
+    </div>
+  </div>
+
   <!-- Bottom Nav -->
-  <div class="bottom-nav hidden" id="bottomNav">
+  <div class="bottom-nav">
     <button class="nav-item" data-p="services" onclick="switchPage('services')"><span>☰</span>Services</button>
     <button class="nav-item" data-p="topup" onclick="switchPage('topup')"><span>👛</span>Top Up</button>
     <button class="nav-item active" data-p="home" onclick="switchPage('home')"><div class="nav-fab">＋</div>New order</button>
@@ -316,8 +332,8 @@
   <div class="drawer-bg" id="drawerBg" onclick="if(event.target.id==='drawerBg')toggleDrawer(false)">
     <div class="drawer">
       <div class="drawer-profile">
-        <div style="font-weight:800;font-size:1rem;" id="dName">User</div>
-        <div style="font-size:0.78rem;color:#c4b5fd;" id="dId">ID: 0</div>
+        <div style="font-weight:800;font-size:1rem;" id="dName">Guest</div>
+        <div style="font-size:0.78rem;color:#c4b5fd;" id="dId">Not logged in</div>
       </div>
       <div class="summary-row" style="margin:4px 0;"><span>Balance</span><span id="dBal">₹0.00</span></div>
       <button class="drawer-link" onclick="switchPage('topup');toggleDrawer(false)">Add funds</button>
@@ -327,7 +343,7 @@
       <button class="drawer-link" onclick="switchPage('support');toggleDrawer(false)">Support</button>
       <div class="drawer-footer">
         <a id="dTgLink" href="#" target="_blank">Telegram</a>
-        <button onclick="logout()">Logout</button>
+        <button id="dAuthBtn" onclick="drawerAuthAction()">Login</button>
       </div>
     </div>
   </div>
@@ -341,7 +357,6 @@
     // ==============================================
 
     document.getElementById("botOtpLink").href = `https://t.me/${BOT_USERNAME}?start=login`;
-    document.getElementById("topupBotLink").href = `https://t.me/${BOT_USERNAME}`;
     document.getElementById("tgChannelLink").href = `https://t.me/${SUPPORT_USER}`;
     document.getElementById("supportLink").href = `https://t.me/${SUPPORT_USER}`;
     document.getElementById("dTgLink").href = `https://t.me/${SUPPORT_USER}`;
@@ -350,7 +365,7 @@
     let token = localStorage.getItem("smm_token") || "";
     let services = [];
     let activePlat = "All";
-    let userBal = 0;
+    let pendingPage = null;
 
     async function api(action, body = {}) {
       body.token = token;
@@ -360,6 +375,16 @@
         body: JSON.stringify(body)
       });
       return res.json();
+    }
+
+    function openAuthModal(nextPage = null) {
+      pendingPage = nextPage;
+      document.getElementById("loginErr").textContent = "";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
     }
 
     async function verifyOtp() {
@@ -372,17 +397,46 @@
       }
       token = r.token;
       localStorage.setItem("smm_token", token);
-      initApp();
+      closeAuthModal();
+      await initApp();
+      if (r.bonus > 0) alert(`Welcome! ₹${r.bonus} free signup bonus aapke wallet me add ho gaya hai.`);
+      if (pendingPage) {
+        switchPage(pendingPage);
+        pendingPage = null;
+      }
+    }
+
+    async function loadPublicServices() {
+      if (services.length) return;
+      const sr = await api("services");
+      services = sr.services || [];
+      if (typeof sr.total_orders === "number") {
+        document.getElementById("tOrders").textContent = sr.total_orders;
+      }
+      renderPlatforms();
+      renderServiceDropdown();
+      renderServicesList();
     }
 
     async function initApp() {
+      await loadPublicServices();
+
       if (!token) {
-        document.getElementById("loginView").classList.remove("hidden");
-        document.getElementById("appView").classList.add("hidden");
-        document.getElementById("topRight").classList.add("hidden");
-        document.getElementById("bottomNav").classList.add("hidden");
+        document.getElementById("loginTopBtn").classList.remove("hidden");
+        document.getElementById("balPill").classList.add("hidden");
+        document.getElementById("uName").textContent = "Guest";
+        document.getElementById("dName").textContent = "Guest";
+        document.getElementById("dId").textContent = "Not logged in";
+        document.getElementById("dAuthBtn").textContent = "Login";
+        document.getElementById("balLabel").textContent = "Signup & Get ₹20 Free Bonus";
+        document.getElementById("topBal").textContent = "₹0.00";
+        document.getElementById("cardBal").textContent = "₹0.00";
+        document.getElementById("balTxt").textContent = "₹0.00";
+        document.getElementById("dBal").textContent = "₹0.00";
+        document.getElementById("uidTxt").textContent = "Login first";
         return;
       }
+
       const me = await api("me");
       if (!me.ok) {
         localStorage.removeItem("smm_token");
@@ -391,14 +445,11 @@
         return;
       }
 
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("appView").classList.remove("hidden");
-      document.getElementById("topRight").classList.remove("hidden");
-      document.getElementById("bottomNav").classList.remove("hidden");
-
       const u = me.user;
-      userBal = u.balance;
       const balStr = "₹" + u.balance.toFixed(2);
+      document.getElementById("loginTopBtn").classList.add("hidden");
+      document.getElementById("balPill").classList.remove("hidden");
+      document.getElementById("balLabel").textContent = "Your Balance:";
       document.getElementById("uName").textContent = u.name;
       document.getElementById("uOrders").textContent = u.my_orders;
       document.getElementById("tOrders").textContent = u.total_orders;
@@ -408,17 +459,10 @@
       document.getElementById("dBal").textContent = balStr;
       document.getElementById("dName").textContent = u.name;
       document.getElementById("dId").textContent = "ID: " + u.user_id;
+      document.getElementById("dAuthBtn").textContent = "Logout";
       document.getElementById("uidTxt").textContent = u.user_id;
 
       renderOrders(me.orders || []);
-
-      if (!services.length) {
-        const sr = await api("services");
-        services = sr.services || [];
-        renderPlatforms();
-        renderServiceDropdown();
-        renderServicesList();
-      }
     }
 
     function renderPlatforms() {
@@ -428,11 +472,7 @@
       ).join("");
     }
 
-    function setPlat(p) {
-      activePlat = p;
-      renderPlatforms();
-      renderServiceDropdown();
-    }
+    function setPlat(p) { activePlat = p; renderPlatforms(); renderServiceDropdown(); }
 
     function renderServiceDropdown() {
       const q = document.getElementById("srvSearch").value.toLowerCase();
@@ -440,8 +480,7 @@
         (activePlat === "All" || s.platform === activePlat) &&
         (s.name.toLowerCase().includes(q) || s.platform.toLowerCase().includes(q))
       );
-      const sel = document.getElementById("srvSelect");
-      sel.innerHTML = filtered.map(s =>
+      document.getElementById("srvSelect").innerHTML = filtered.map(s =>
         `<option value="${s.id}">[${s.platform}] ${s.name} — ₹${s.rate}/1K</option>`
       ).join("");
       updateOrderCalc();
@@ -454,11 +493,11 @@
       document.getElementById("srvDesc").textContent = srv.desc;
       document.getElementById("minMaxBar").textContent = `Min: ${srv.min} - Max: ${srv.max}`;
       const qty = parseInt(document.getElementById("orderQty").value) || 0;
-      const charge = (qty / 1000) * srv.rate;
-      document.getElementById("chargeTxt").textContent = "₹" + charge.toFixed(2);
+      document.getElementById("chargeTxt").textContent = "₹" + ((qty / 1000) * srv.rate).toFixed(2);
     }
 
     async function submitOrder() {
+      if (!token) { openAuthModal('home'); return; }
       const sid = document.getElementById("srvSelect").value;
       const link = document.getElementById("orderLink").value.trim();
       const qty = parseInt(document.getElementById("orderQty").value) || 0;
@@ -467,15 +506,38 @@
       msgEl.textContent = "Placing order...";
 
       const r = await api("order", { service_id: sid, link, quantity: qty });
-      if (!r.ok) {
-        msgEl.textContent = r.error || "Order failed.";
-        return;
-      }
+      if (!r.ok) { msgEl.textContent = r.error || "Order failed."; return; }
       msgEl.style.color = "#16a34a";
       msgEl.textContent = `Order #${r.order_id} placed! Deducted ₹${r.charge}`;
       document.getElementById("orderLink").value = "";
       document.getElementById("orderQty").value = "";
       initApp();
+    }
+
+    async function uploadScreenshot() {
+      if (!token) { openAuthModal('topup'); return; }
+      const amt = document.getElementById("fundAmount").value.trim();
+      const fileInput = document.getElementById("fundFile");
+      const msgEl = document.getElementById("fundMsg");
+      msgEl.style.color = "#dc2626";
+
+      if (!amt || Number(amt) <= 0) { msgEl.textContent = "Valid amount enter karein."; return; }
+      if (!fileInput.files.length) { msgEl.textContent = "Payment screenshot select karein."; return; }
+
+      msgEl.textContent = "Uploading screenshot...";
+      const fd = new FormData();
+      fd.append("token", token);
+      fd.append("amount", amt);
+      fd.append("screenshot", fileInput.files[0]);
+
+      const res = await fetch(`${API_URL}?action=upload_screenshot`, { method: "POST", body: fd });
+      const r = await res.json();
+      if (!r.ok) { msgEl.textContent = r.error || "Upload failed."; return; }
+
+      msgEl.style.color = "#16a34a";
+      msgEl.textContent = r.message;
+      document.getElementById("fundAmount").value = "";
+      fileInput.value = "";
     }
 
     function renderServicesList() {
@@ -505,21 +567,25 @@
     }
 
     function switchPage(p) {
+      if ((p === "topup" || p === "orders") && !token) {
+        openAuthModal(p);
+        return;
+      }
       document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
       document.getElementById("page-" + p).classList.add("active");
       document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.p === p));
       window.scrollTo(0, 0);
     }
 
-    function toggleDrawer(open) {
-      document.getElementById("drawerBg").classList.toggle("open", open);
-    }
+    function toggleDrawer(open) { document.getElementById("drawerBg").classList.toggle("open", open); }
 
-    async function logout() {
+    async function drawerAuthAction() {
+      toggleDrawer(false);
+      if (!token) { openAuthModal(); return; }
       await api("logout");
       localStorage.removeItem("smm_token");
       token = "";
-      toggleDrawer(false);
+      switchPage("home");
       initApp();
     }
 
