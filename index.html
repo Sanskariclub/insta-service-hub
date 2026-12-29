@@ -817,7 +817,18 @@
         setTimeout(() => initApp(), 2500);
       }
     })();
-
+// Auto-login when opened from Telegram bot
+(function checkTelegramAutoLogin() {
+  const params = new URLSearchParams(window.location.search);
+  const tgToken = params.get("tg_token");
+  if (tgToken) {
+    // Agar aapke index.html me token key ka naam alag hai (jaise "token"), to wahi naam yahan rakhein
+    localStorage.setItem("smm_token", tgToken);
+    params.delete("tg_token");
+    const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+    history.replaceState(null, "", cleanUrl);
+  }
+})();
     initApp();
   </script>
 </body>
