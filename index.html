@@ -113,7 +113,6 @@
     }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Payment method switcher */
     .pay-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 14px;
     }
@@ -469,8 +468,6 @@
   </div>
 
   <script>
-    
-
     document.getElementById("botOtpLink").href = `https://t.me/${BOT_USERNAME}?start=login`;
     document.getElementById("tgChannelLink").href = `https://t.me/${SUPPORT_USER}`;
     document.getElementById("supportLink").href = `https://t.me/${SUPPORT_USER}`;
@@ -538,7 +535,6 @@
       if (window.location.hash !== "#" + p) history.replaceState(null, "", "#" + p);
     }
 
-    // Prevent refresh flash (Guest / Signup ₹20 / Home jump)
     if (token) {
       const cached = localStorage.getItem("smm_user_cache");
       if (cached) {
@@ -806,6 +802,21 @@
       if ((p === "topup" || p === "orders") && !token) { openAuthModal(p); return; }
       renderPage(p);
     });
+
+    // Payment ke baad Cashfree se wapas aane par balance auto-refresh
+    (function checkCashfreeReturn() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("paid") === "1") {
+        renderPage("topup");
+        const msgEl = document.getElementById("cfMsg");
+        if (msgEl) {
+          msgEl.style.color = "#16a34a";
+          msgEl.textContent = "Payment received! Updating your balance...";
+        }
+        history.replaceState(null, "", window.location.pathname + "#topup");
+        setTimeout(() => initApp(), 2500);
+      }
+    })();
 
     initApp();
   </script>
