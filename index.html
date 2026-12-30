@@ -67,6 +67,10 @@
     .btn-primary { background: var(--primary-grad); color: #fff; }
     .btn-tg { background: #0088cc; color: #fff; margin-bottom: 12px; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); margin-top: 8px; }
+    .btn-skip {
+      background: none; border: none; color: var(--muted); font-size: 0.84rem;
+      margin-top: 10px; cursor: pointer; text-decoration: underline; width: 100%;
+    }
     .err { color: #dc2626; font-size: 0.84rem; margin-top: 8px; min-height: 18px; }
 
     .hero-dark {
@@ -417,6 +421,7 @@
       <input type="text" maxlength="6" inputmode="numeric" id="otpInput" class="otp-input" placeholder="••••••" />
       <button class="btn btn-primary" onclick="verifyOtp()">2. Verify &amp; Continue</button>
       <button class="btn btn-outline" onclick="closeAuthModal()">Cancel</button>
+      <button type="button" class="btn-skip" onclick="skipLogin12h()">Skip for now (Use without login)</button>
       <div class="err" id="loginErr"></div>
     </div>
   </div>
@@ -468,6 +473,9 @@
   </div>
 
   <script>
+    const SKIP_KEY = "smm_skip_until";
+    const TOKEN_KEY = "smm_token";
+
     document.getElementById("botOtpLink").href = `https://t.me/${BOT_USERNAME}?start=login`;
     document.getElementById("tgChannelLink").href = `https://t.me/${SUPPORT_USER}`;
     document.getElementById("supportLink").href = `https://t.me/${SUPPORT_USER}`;
@@ -475,10 +483,28 @@
     document.getElementById("upiTxt").textContent = UPI_ID;
     document.getElementById("qrImg").src = QR_IMAGE_URL;
 
-    let token = localStorage.getItem("smm_token") || "";
+    // Auto-login when opened from Telegram bot (runs BEFORE reading token)
+    (function checkTelegramAutoLogin() {
+      const params = new URLSearchParams(window.location.search);
+      const tgToken = params.get("tg_token");
+      if (tgToken) {
+        localStorage.setItem(TOKEN_KEY, tgToken);
+        localStorage.removeItem(SKIP_KEY);
+        params.delete("tg_token");
+        const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+        history.replaceState(null, "", cleanUrl);
+      }
+    })();
+
+    let token = localStorage.getItem(TOKEN_KEY) || "";
+    let isGuestUser = false;
     let services = [];
     let activePlat = "All";
     let pendingPage = null;
+
+    function isLoginSkipped() {
+      return Date.now() < Number(localStorage.getItem(SKIP_KEY) || 0);
+    }
 
     function switchPayTab(tab) {
       document.querySelectorAll(".pay-tab").forEach(b => b.classList.toggle("active", b.dataset.pay === tab));
@@ -488,9 +514,24 @@
 
     function applyUserUI(u) {
       const balStr = "₹" + Number(u.balance || 0).toFixed(2);
-      document.getElementById("loginTopBtn").classList.add("hidden");
-      document.getElementById("balPill").classList.remove("hidden");
-      document.getElementById("balLabel").textContent = "Your Balance:";
+      isGuestUser = Boolean(u.is_guest || Number(u.user_id) < 0);
+
+      if (isGuestUser) {
+        // Hide Signup button for 12 hours if skipped
+        document.getElementById("loginTopBtn").classList.toggle("hidden", isLoginSkipped());
+        document.getElementById("balPill").classList.remove("hidden");
+        document.getElementById("balLabel").textContent = "Guest Balance (Link Telegram to save):";
+        document.getElementById("dId").textContent = "Guest ID: " + u.user_id;
+        document.getElementById("dAuthBtn").textContent = "Link Telegram";
+      } else {
+        localStorage.removeItem(SKIP_KEY);
+        document.getElementById("loginTopBtn").classList.add("hidden");
+        document.getElementById("balPill").classList.remove("hidden");
+        document.getElementById("balLabel").textContent = "Your Balance:";
+        document.getElementById("dId").textContent = "ID: " + u.user_id;
+        document.getElementById("dAuthBtn").textContent = "Logout";
+      }
+
       document.getElementById("uName").textContent = u.name || "User";
       document.getElementById("uOrders").textContent = u.my_orders ?? 0;
       document.getElementById("tOrders").textContent = u.total_orders ?? 0;
@@ -499,24 +540,23 @@
       document.getElementById("balTxt").textContent = balStr;
       document.getElementById("dBal").textContent = balStr;
       document.getElementById("dName").textContent = u.name || "User";
-      document.getElementById("dId").textContent = "ID: " + u.user_id;
-      document.getElementById("dAuthBtn").textContent = "Logout";
       document.getElementById("uidTxt").textContent = u.user_id;
     }
 
     function applyGuestUI() {
-      document.getElementById("loginTopBtn").classList.remove("hidden");
+      isGuestUser = true;
+      document.getElementById("loginTopBtn").classList.toggle("hidden", isLoginSkipped());
       document.getElementById("balPill").classList.add("hidden");
       document.getElementById("uName").textContent = "Guest";
       document.getElementById("dName").textContent = "Guest";
-      document.getElementById("dId").textContent = "Not logged in";
+      document.getElementById("dId").textContent = isLoginSkipped() ? "Guest Mode" : "Not logged in";
       document.getElementById("dAuthBtn").textContent = "Login";
-      document.getElementById("balLabel").textContent = "Sign up & get ₹20 free bonus";
+      document.getElementById("balLabel").textContent = isLoginSkipped() ? "Guest Balance:" : "Sign up & get ₹20 free bonus";
       document.getElementById("topBal").textContent = "₹0.00";
       document.getElementById("cardBal").textContent = "₹0.00";
       document.getElementById("balTxt").textContent = "₹0.00";
       document.getElementById("dBal").textContent = "₹0.00";
-      document.getElementById("uidTxt").textContent = "Please login first";
+      document.getElementById("uidTxt").textContent = isLoginSkipped() ? "Creating Guest ID..." : "Please login first";
     }
 
     function getInitialPage() {
@@ -546,7 +586,7 @@
     } else {
       applyGuestUI();
       const initP = getInitialPage();
-      renderPage((initP === "topup" || initP === "orders") ? "home" : initP);
+      renderPage((!isLoginSkipped() && (initP === "topup" || initP === "orders")) ? "home" : initP);
     }
 
     async function api(action, body = {}) {
@@ -559,6 +599,23 @@
       return res.json();
     }
 
+    async function ensureGuestSession() {
+      if (token) return token;
+      try {
+        const res = await fetch(`${API_URL}?action=guest_session`, { method: "POST" });
+        const data = await res.json();
+        if (data.ok && data.token) {
+          token = data.token;
+          isGuestUser = true;
+          localStorage.setItem(TOKEN_KEY, token);
+          localStorage.setItem("smm_user_cache", JSON.stringify(data.user));
+          applyUserUI(data.user);
+          return token;
+        }
+      } catch (e) {}
+      return "";
+    }
+
     function openAuthModal(nextPage = null) {
       pendingPage = nextPage;
       document.getElementById("loginErr").textContent = "";
@@ -569,19 +626,38 @@
       document.getElementById("authModal").classList.remove("open");
     }
 
+    async function skipLogin12h() {
+      localStorage.setItem(SKIP_KEY, String(Date.now() + 12 * 60 * 60 * 1000));
+      closeAuthModal();
+      document.getElementById("loginTopBtn").classList.add("hidden");
+      await ensureGuestSession();
+      await initApp();
+      if (pendingPage) {
+        renderPage(pendingPage);
+        pendingPage = null;
+      }
+    }
+
     async function verifyOtp() {
       const otp = document.getElementById("otpInput").value.trim();
       document.getElementById("loginErr").textContent = "";
-      const r = await api("verify_otp", { otp });
+      const r = await api("verify_otp", { otp, guest_token: isGuestUser ? token : "" });
       if (!r.ok) {
         document.getElementById("loginErr").textContent = r.error || "Login failed. Please try again.";
         return;
       }
       token = r.token;
-      localStorage.setItem("smm_token", token);
+      isGuestUser = false;
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.removeItem(SKIP_KEY);
       closeAuthModal();
       await initApp();
-      if (r.bonus > 0) alert(`Welcome! ₹${r.bonus} signup bonus has been added to your wallet.`);
+
+      let notes = [];
+      if (r.merged) notes.push("Your guest balance & orders have been linked to your Telegram account.");
+      if (r.bonus > 0) notes.push(`₹${r.bonus} signup bonus added to your wallet!`);
+      if (notes.length) alert(notes.join("\n"));
+
       if (pendingPage) { switchPage(pendingPage); pendingPage = null; }
     }
 
@@ -602,18 +678,26 @@
     async function initApp() {
       await loadPublicServices();
       if (!token) {
-        localStorage.removeItem("smm_user_cache");
-        applyGuestUI();
-        return;
+        if (isLoginSkipped()) {
+          await ensureGuestSession();
+        } else {
+          localStorage.removeItem("smm_user_cache");
+          applyGuestUI();
+          return;
+        }
       }
       try {
         const me = await api("me");
         if (!me.ok) {
-          localStorage.removeItem("smm_token");
+          localStorage.removeItem(TOKEN_KEY);
           localStorage.removeItem("smm_user_cache");
           token = "";
-          applyGuestUI();
-          renderPage("home");
+          if (isLoginSkipped()) {
+            await ensureGuestSession();
+          } else {
+            applyGuestUI();
+            renderPage("home");
+          }
           return;
         }
         localStorage.setItem("smm_user_cache", JSON.stringify(me.user));
@@ -654,7 +738,10 @@
     }
 
     async function submitOrder() {
-      if (!token) { openAuthModal('home'); return; }
+      if (!token) {
+        if (isLoginSkipped()) await ensureGuestSession();
+        else { openAuthModal('home'); return; }
+      }
       const sid = document.getElementById("srvSelect").value;
       const link = document.getElementById("orderLink").value.trim();
       const qty = parseInt(document.getElementById("orderQty").value) || 0;
@@ -672,7 +759,10 @@
     }
 
     async function payWithCashfree() {
-      if (!token) { openAuthModal('topup'); return; }
+      if (!token) {
+        if (isLoginSkipped()) await ensureGuestSession();
+        else { openAuthModal('topup'); return; }
+      }
       const amt = Number(document.getElementById("cfAmount").value);
       const msgEl = document.getElementById("cfMsg");
       msgEl.style.color = "#dc2626";
@@ -726,7 +816,10 @@
     }
 
     async function uploadScreenshot() {
-      if (!token) { openAuthModal('topup'); return; }
+      if (!token) {
+        if (isLoginSkipped()) await ensureGuestSession();
+        else { openAuthModal('topup'); return; }
+      }
       const amt = document.getElementById("fundAmount").value.trim();
       const fileInput = document.getElementById("fundFile");
       const msgEl = document.getElementById("fundMsg");
@@ -778,8 +871,15 @@
       `).join("");
     }
 
-    function switchPage(p) {
-      if ((p === "topup" || p === "orders") && !token) { openAuthModal(p); return; }
+    async function switchPage(p) {
+      if ((p === "topup" || p === "orders") && !token) {
+        if (isLoginSkipped()) {
+          await ensureGuestSession();
+        } else {
+          openAuthModal(p);
+          return;
+        }
+      }
       renderPage(p);
       window.scrollTo(0, 0);
     }
@@ -788,18 +888,19 @@
 
     async function drawerAuthAction() {
       toggleDrawer(false);
-      if (!token) { openAuthModal(); return; }
+      if (!token || isGuestUser) { openAuthModal(); return; }
       await api("logout");
-      localStorage.removeItem("smm_token");
+      localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem("smm_user_cache");
       token = "";
+      isGuestUser = true;
       applyGuestUI();
       renderPage("home");
     }
 
     window.addEventListener("hashchange", () => {
       const p = getInitialPage();
-      if ((p === "topup" || p === "orders") && !token) { openAuthModal(p); return; }
+      if ((p === "topup" || p === "orders") && !token && !isLoginSkipped()) { openAuthModal(p); return; }
       renderPage(p);
     });
 
@@ -817,18 +918,7 @@
         setTimeout(() => initApp(), 2500);
       }
     })();
-// Auto-login when opened from Telegram bot
-(function checkTelegramAutoLogin() {
-  const params = new URLSearchParams(window.location.search);
-  const tgToken = params.get("tg_token");
-  if (tgToken) {
-    // Agar aapke index.html me token key ka naam alag hai (jaise "token"), to wahi naam yahan rakhein
-    localStorage.setItem("smm_token", tgToken);
-    params.delete("tg_token");
-    const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
-    history.replaceState(null, "", cleanUrl);
-  }
-})();
+
     initApp();
   </script>
 </body>
