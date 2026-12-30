@@ -395,6 +395,12 @@
       background: #0d9488; color: #fff; border: none; border-radius: 999px;
       padding: 10px 16px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
     }
+
+    /* ✅ NEW: Chat Image Preview */
+    .chat-img {
+      display: block; max-width: 100%; max-height: 220px;
+      border-radius: 10px; margin-bottom: 5px; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -620,7 +626,7 @@
       </div>
     </div>
 
-    <!-- TOP UP (BOTH CASHFREE + QR SCREENSHOT) -->
+    <!-- TOP UP -->
     <div class="page" id="page-topup">
       <div class="card">
         <h3>Add Balance</h3>
@@ -633,7 +639,6 @@
           <button type="button" class="pay-tab" data-pay="qr" onclick="switchPayTab('qr')">QR + Screenshot</button>
         </div>
 
-        <!-- TAB 1: CASHFREE -->
         <div class="pay-pane active" id="pay-cf">
           <p style="font-size:0.84rem;color:var(--muted);line-height:1.5;">
             Pay via UPI, GPay, PhonePe, or Card. Balance is added automatically after payment.
@@ -644,7 +649,6 @@
           <div class="err" id="cfMsg"></div>
         </div>
 
-        <!-- TAB 2: UPI QR + SCREENSHOT -->
         <div class="pay-pane" id="pay-qr">
           <p style="font-size:0.84rem;color:var(--muted);line-height:1.5;">
             Scan the QR code or copy the UPI ID, pay, then upload your screenshot below.
@@ -714,7 +718,7 @@
         <a class="btn btn-tg" id="supportLink" href="#" target="_blank">Contact Support on Telegram</a>
       </div>
 
-      <!-- UPDATED WhatsApp / Insta Style Live Chat -->
+      <!-- ✅ UPDATED Live Support Chat (Full English + Photo Preview) -->
       <div class="card">
         <h3>Live Support Chat</h3>
         <div class="chat-shell">
@@ -727,15 +731,15 @@
           </div>
           <div class="chat-box" id="supportChatBox">
             <div class="chat-msg chat-admin">
-              Hi! Apna message ya screenshot yahan bhejein. Hamari team yahin reply degi.
+              Hi! Send your message or screenshot here. Our team will reply shortly.
               <span class="chat-time">Support</span>
             </div>
           </div>
           <div id="chatFileTag" style="font-size:0.74rem;color:var(--primary);padding:4px 12px 0;background:#f0f2f5;"></div>
           <div class="chat-bar">
             <input type="file" id="chatFile" accept="image/*" class="hidden" onchange="document.getElementById('chatFileTag').textContent = this.files[0] ? '📎 ' + this.files[0].name : ''" />
-            <button type="button" class="chat-icon-btn" onclick="document.getElementById('chatFile').click()" title="Attach Screenshot">📎</button>
-            <input type="text" id="chatInput" class="chat-input" placeholder="Message likhein..." onkeypress="if(event.key==='Enter')sendSupportChat()" />
+            <button type="button" class="chat-icon-btn" onclick="document.getElementById('chatFile').click()" title="Attach Photo">📎</button>
+            <input type="text" id="chatInput" class="chat-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter')sendSupportChat()" />
             <button type="button" class="chat-send-btn" onclick="sendSupportChat()">Send</button>
           </div>
         </div>
@@ -1347,7 +1351,7 @@
 
     setInterval(() => updateTotalOrderCounters(realTotalOrders), 60000);
 
-    // -------- SUPPORT LIVE CHAT (WhatsApp / Insta Style) --------
+    // -------- SUPPORT LIVE CHAT (WhatsApp / Insta Style + Photo Preview) --------
     async function loadSupportChat() {
       if (!token) return;
       try {
@@ -1362,9 +1366,12 @@
         box.innerHTML = r.messages.map(m => {
           const cls = m.sender === "user" ? "chat-user" : "chat-admin";
           const safeMsg = String(m.message || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-          const photoTag = Number(m.has_photo) ? "📷 " : "";
+          const imgHtml = m.photo_url
+            ? `<img src="${m.photo_url}" class="chat-img" alt="Chat Photo" onclick="window.open(this.src,'_blank')" />`
+            : (Number(m.has_photo) && !safeMsg ? "📷 Photo" : "");
+          const textHtml = safeMsg ? `<div>${safeMsg}</div>` : "";
           const tick = m.sender === "user" ? " ✓✓" : "";
-          return `<div class="chat-msg ${cls}">${photoTag}${safeMsg}<span class="chat-time">${m.created_at ? m.created_at.slice(11, 16) : ''}${tick}</span></div>`;
+          return `<div class="chat-msg ${cls}">${imgHtml}${textHtml}<span class="chat-time">${m.created_at ? m.created_at.slice(11, 16) : ''}${tick}</span></div>`;
         }).join("");
         box.scrollTop = box.scrollHeight;
       } catch (e) {}
@@ -1382,7 +1389,7 @@
       errEl.textContent = "";
 
       if (!msg && !fileInput.files.length) {
-        errEl.textContent = "Message likhein ya screenshot attach karein.";
+        errEl.textContent = "Please enter a message or attach a photo.";
         return;
       }
 
@@ -1393,7 +1400,7 @@
 
       const res = await fetch(`${API_URL}?action=support_send`, { method: "POST", body: fd });
       const r = await res.json();
-      if (!r.ok) { errEl.textContent = r.error || "Send nahi hua. Dobara try karein."; return; }
+      if (!r.ok) { errEl.textContent = r.error || "Failed to send message. Please try again."; return; }
 
       input.value = "";
       fileInput.value = "";
