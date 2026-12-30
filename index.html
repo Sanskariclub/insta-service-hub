@@ -67,7 +67,6 @@
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); margin-top: 8px; }
     .err { color: #dc2626; font-size: 0.84rem; margin-top: 8px; min-height: 18px; }
 
-    /* NEW UPDATED SKIP BUTTON */
     .btn-skip {
       width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--primary);
       background: #f0fdfa; color: #0f766e; font-size: 0.92rem; font-weight: 700;
@@ -152,7 +151,6 @@
       padding: 10px 12px; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;
     }
 
-    /* NEW SERVICE DETAILS CARD CSS */
     .srv-details-card {
       background: #f8fffe; border: 1px solid var(--border); border-radius: 14px;
       padding: 12px; margin-top: 10px;
@@ -167,7 +165,6 @@
     .srv-notes { list-style: none; padding: 0; margin: 0; }
     .srv-notes li { font-size: 0.78rem; color: #334155; padding: 3px 0; line-height: 1.4; }
 
-    /* Info / Landing Sections */
     .sec-tag {
       display: inline-block; background: #ccfbf1; color: #0f766e;
       font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
@@ -770,7 +767,6 @@
     const TOKEN_KEY = "smm_token";
     const MAINTENANCE_PLATFORMS = ["facebook"];
 
-    // Auto-growing Total Orders (increases +50 to +100 every 15 minutes)
     const ORDER_BASE = 54820;
     const ORDER_EPOCH_MS = Date.UTC(2026, 11, 30, 0, 0, 0);
     function getDisplayTotalOrders(realOrders = 0) {
@@ -805,7 +801,6 @@
     document.getElementById("upiTxt").textContent = UPI_ID;
     document.getElementById("qrImg").src = QR_IMAGE_URL;
 
-    // Auto-login when opened from Telegram bot
     (function checkTelegramAutoLogin() {
       const params = new URLSearchParams(window.location.search);
       const tgToken = params.get("tg_token");
@@ -1293,7 +1288,6 @@
       renderPage(p);
     });
 
-    // Payment ke baad Cashfree se wapas aane par balance auto-refresh
     (function checkCashfreeReturn() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("paid") === "1") {
@@ -1359,49 +1353,77 @@
       loadSupportChat();
     }
 
-    // -------- LIVE RECENT ORDERS & ADD FUNDS FEED --------
-    const SAMPLE_ORDERS = [
-      { name: "Rohan S.", service_name: "1000 IG Reels Views", charge: 9.00, status: "Completed" },
-      { name: "Ankit V.", service_name: "500 TG Post Views", charge: 9.00, status: "Completed" },
-      { name: "Priya K.", service_name: "1000 IG Indian Likes", charge: 54.00, status: "Completed" },
-      { name: "Sameer M.", service_name: "5000 IG Reels Views", charge: 45.00, status: "Completed" },
-      { name: "Neha P.", service_name: "1000 TG Positive Reactions", charge: 22.00, status: "Completed" }
-    ];
-
-    const SAMPLE_FUNDS = [
-      { name: "Vikram T.", amount: 10 },
-      { name: "Aman R.", amount: 50 },
-      { name: "Karan J.", amount: 500 },
-      { name: "Pooja D.", amount: 100 },
-      { name: "Sahil G.", amount: 20 }
-    ];
-
-    function maskName(n) {
-      const s = String(n || "User").trim();
-      return s.length > 2 ? s : "User";
+    // -------- LIVE RECENT ORDERS & ADD FUNDS FEED (MASKED ID + AUTO ROTATE) --------
+    // -------- MASKED USER ID (shuru ke 5 digits + xxxxx) --------
+    function maskUserId(uid) {
+      const clean = String(Math.abs(Number(uid) || 0)).replace(/\D/g, "");
+      if (clean.length >= 5) {
+        return clean.slice(0, 5) + "xxxxx";
+      }
+      // Chhoti/guest ID ke liye fallback
+      const padded = (clean + "84920").slice(0, 5);
+      return padded + "xxxxx";
     }
 
+    // Har 15 minute me slot change hoga (deterministic random order)
+    function getSeededPick(pool, count, slotOffset = 0) {
+      const slot = Math.floor(Date.now() / (15 * 60 * 1000)) + slotOffset;
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.abs(Math.floor(Math.sin(slot * 997 + i * 31) * 10000)) % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    const ORDER_POOL = [
+      { user_id: 8077514111, service_name: "1000 IG Reels Views", charge: 9 },
+      { user_id: 7194283012, service_name: "500 TG Post Views", charge: 9 },
+      { user_id: 6348192045, service_name: "1000 IG Indian Likes", charge: 54 },
+      { user_id: 5820341928, service_name: "5000 IG Reels Views", charge: 45 },
+      { user_id: 7491028374, service_name: "1000 TG Positive Reactions", charge: 22 },
+      { user_id: 6912837465, service_name: "Telegram Post Views | Last 5", charge: 12 },
+      { user_id: 8329104857, service_name: "1000 IG Views + Impressions", charge: 11 },
+      { user_id: 5401928375, service_name: "10000 IG Reels Views", charge: 90 },
+      { user_id: 7783920146, service_name: "Telegram Post Views | Last 10", charge: 24 },
+      { user_id: 6159283741, service_name: "500 IG Indian Likes", charge: 27 }
+    ];
+
+    const FUND_POOL = [
+      { user_id: 8077514111, amount: 20 },
+      { user_id: 7194283012, amount: 50 },
+      { user_id: 6348192045, amount: 100 },
+      { user_id: 5820341928, amount: 10 },
+      { user_id: 7491028374, amount: 500 },
+      { user_id: 6912837465, amount: 30 },
+      { user_id: 8329104857, amount: 200 },
+      { user_id: 5401928375, amount: 50 },
+      { user_id: 7783920146, amount: 150 },
+      { user_id: 6159283741, amount: 10 }
+    ];
+
     async function loadRecentActivity() {
-      let orders = [];
-      let funds = [];
+      let realOrders = [];
+      let realFunds = [];
       try {
         const res = await fetch(`${API_URL}?action=recent_activity`);
         const data = await res.json();
         if (data.ok) {
-          orders = (data.orders || []).concat(SAMPLE_ORDERS).slice(0, 6);
-          funds  = (data.funds || []).concat(SAMPLE_FUNDS).slice(0, 6);
+          realOrders = data.orders || [];
+          realFunds  = data.funds || [];
         }
-      } catch (e) {
-        orders = SAMPLE_ORDERS;
-        funds  = SAMPLE_FUNDS;
-      }
+      } catch (e) {}
+
+      // Real data upar + har 15 min me rotate hone wala pool neeche
+      const orders = realOrders.concat(getSeededPick(ORDER_POOL, 6, 1)).slice(0, 6);
+      const funds  = realFunds.concat(getSeededPick(FUND_POOL, 6, 7)).slice(0, 6);
 
       const oBox = document.getElementById("liveOrdersFeed");
       if (oBox) {
         oBox.innerHTML = orders.map(o => `
           <div class="feed-item">
             <div class="feed-left">
-              <b>${maskName(o.name)} • Completed</b>
+              <b>ID: ${maskUserId(o.user_id)} • Completed</b>
               <span>${o.service_name}</span>
             </div>
             <span class="feed-amt">₹${Number(o.charge).toFixed(0)}</span>
@@ -1414,7 +1436,7 @@
         fBox.innerHTML = funds.map(f => `
           <div class="feed-item">
             <div class="feed-left">
-              <b>${maskName(f.name)}</b>
+              <b>ID: ${maskUserId(f.user_id)}</b>
               <span>Added funds to wallet</span>
             </div>
             <span class="feed-amt">+₹${Number(f.amount).toFixed(0)}</span>
@@ -1424,6 +1446,9 @@
     }
 
     loadRecentActivity();
+    // Har 15 min me auto-refresh
+    setInterval(loadRecentActivity, 15 * 60 * 1000);
+
     loadSupportChat();
     setInterval(() => {
       if (window.location.hash === "#support") loadSupportChat();
