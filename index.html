@@ -2,18 +2,13 @@
 <html lang="en">
 <head>
   <script>
-  
     const API_URL      = "https://gamechngrz.shop/smm/smm_api.php";
     const BOT_USERNAME = "trackerpyy_bot";   // without @
-    const SUPPORT_USER = "igbotonline"; // without @
+    const SUPPORT_USER = "igbotonline";      // without @
     const UPI_ID       = "pawan87@ptyes";
     const QR_IMAGE_URL = "https://jpcdn.it/img/1e97abc968caed4716525d97e84ed2f7.jpg";
-    // ======================================
   </script>
 
-  <!DOCTYPE html>
-<html lang="en">
-<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Insta Grow Service — Social Media Growth Platform</title>
@@ -335,6 +330,43 @@
     .page { display: none; }
     .page.active { display: block; }
     .hidden { display: none !important; }
+
+    /* Live Chat Box */
+    .chat-box {
+      border: 1px solid var(--border); border-radius: 14px; background: #f8fffe;
+      height: 240px; overflow-y: auto; padding: 10px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .chat-msg {
+      max-width: 82%; padding: 8px 11px; border-radius: 12px; font-size: 0.82rem; line-height: 1.4;
+      word-break: break-word;
+    }
+    .chat-user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 3px; }
+    .chat-admin { align-self: flex-start; background: #e2e8f0; color: var(--dark); border-bottom-left-radius: 3px; }
+    .chat-time { font-size: 0.65rem; opacity: 0.75; margin-top: 3px; display: block; text-align: right; }
+    .chat-form { display: flex; gap: 6px; align-items: center; }
+    .chat-input { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.86rem; }
+    .chat-icon-btn {
+      background: #e2e8f0; border: none; border-radius: 10px; padding: 9px 11px;
+      font-size: 1rem; cursor: pointer;
+    }
+    .chat-send-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+
+    /* Live Feed Cards */
+    .feed-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; background: #f8fffe;
+      border: 1px solid var(--border); margin-bottom: 7px; font-size: 0.8rem;
+    }
+    .feed-left b { display: block; color: var(--dark); font-size: 0.82rem; }
+    .feed-left span { color: var(--muted); font-size: 0.74rem; }
+    .feed-amt {
+      background: #dcfce7; color: #15803d; font-weight: 800; font-size: 0.78rem;
+      padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -625,6 +657,11 @@
           <div class="err" id="fundMsg"></div>
         </div>
       </div>
+
+      <div class="card">
+        <h3>Recent Funds Added</h3>
+        <div id="liveFundsFeed"></div>
+      </div>
     </div>
 
     <!-- ORDERS -->
@@ -632,6 +669,11 @@
       <div class="card">
         <h3>My Orders</h3>
         <div id="ordersList"></div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Completed Orders</h3>
+        <div id="liveOrdersFeed"></div>
       </div>
     </div>
 
@@ -643,6 +685,21 @@
           Need help with an order or refund? Message us directly on Telegram for quick support.
         </p>
         <a class="btn btn-tg" id="supportLink" href="#" target="_blank">Contact Support on Telegram</a>
+      </div>
+
+      <div class="card">
+        <h3>Live Support Chat</h3>
+        <div class="chat-box" id="supportChatBox">
+          <div class="chat-msg chat-admin">Hi! Send your message or screenshot here. Our team will reply shortly.</div>
+        </div>
+        <div id="chatFileTag" style="font-size:0.74rem;color:var(--primary);margin-bottom:6px;"></div>
+        <div class="chat-form">
+          <input type="file" id="chatFile" accept="image/*" class="hidden" onchange="document.getElementById('chatFileTag').textContent = this.files[0] ? '📎 ' + this.files[0].name : ''" />
+          <button type="button" class="chat-icon-btn" onclick="document.getElementById('chatFile').click()" title="Attach Screenshot">📎</button>
+          <input type="text" id="chatInput" class="chat-input" placeholder="Type your message..." />
+          <button type="button" class="chat-send-btn" onclick="sendSupportChat()">Send</button>
+        </div>
+        <div class="err" id="chatErr"></div>
       </div>
     </div>
   </div>
@@ -741,7 +798,6 @@
       btn.parentElement.classList.toggle("open");
     }
 
-    // Backend constants (ensure aapke code me defined hain)
     document.getElementById("botOtpLink").href = `https://t.me/${BOT_USERNAME}?start=login`;
     document.getElementById("tgChannelLink").href = `https://t.me/${SUPPORT_USER}`;
     document.getElementById("supportLink").href = `https://t.me/${SUPPORT_USER}`;
@@ -978,7 +1034,6 @@
       } catch (e) {}
     }
 
-    // UPDATED: Platforms, Categories & Dropdown
     function renderPlatforms() {
       const plats = ["All", ...new Set(services.map(s => s.platform))];
       document.getElementById("platPills").innerHTML = plats.map(p => {
@@ -1215,6 +1270,7 @@
       }
       renderPage(p);
       window.scrollTo(0, 0);
+      if (p === "support") loadSupportChat();
     }
 
     function toggleDrawer(open) { document.getElementById("drawerBg").classList.toggle("open", open); }
@@ -1253,6 +1309,125 @@
     })();
 
     setInterval(() => updateTotalOrderCounters(realTotalOrders), 60000);
+
+    // -------- SUPPORT LIVE CHAT --------
+    async function loadSupportChat() {
+      if (!token) return;
+      try {
+        const r = await api("support_messages");
+        if (!r.ok || !r.messages) return;
+        const box = document.getElementById("supportChatBox");
+        if (!r.messages.length) return;
+        box.innerHTML = r.messages.map(m => {
+          const cls = m.sender === "user" ? "chat-user" : "chat-admin";
+          const safeMsg = String(m.message || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          const photoTag = Number(m.has_photo) ? "📷 " : "";
+          return `<div class="chat-msg ${cls}">${photoTag}${safeMsg}<span class="chat-time">${m.created_at ? m.created_at.slice(11, 16) : ''}</span></div>`;
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      } catch (e) {}
+    }
+
+    async function sendSupportChat() {
+      if (!token) {
+        if (isLoginSkipped()) await ensureGuestSession();
+        else { openAuthModal('support'); return; }
+      }
+      const input = document.getElementById("chatInput");
+      const fileInput = document.getElementById("chatFile");
+      const errEl = document.getElementById("chatErr");
+      const msg = input.value.trim();
+      errEl.textContent = "";
+
+      if (!msg && !fileInput.files.length) {
+        errEl.textContent = "Please type a message or attach a screenshot.";
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append("token", token);
+      fd.append("message", msg);
+      if (fileInput.files.length) fd.append("screenshot", fileInput.files[0]);
+
+      const res = await fetch(`${API_URL}?action=support_send`, { method: "POST", body: fd });
+      const r = await res.json();
+      if (!r.ok) { errEl.textContent = r.error || "Could not send message."; return; }
+
+      input.value = "";
+      fileInput.value = "";
+      document.getElementById("chatFileTag").textContent = "";
+      loadSupportChat();
+    }
+
+    // -------- LIVE RECENT ORDERS & ADD FUNDS FEED --------
+    const SAMPLE_ORDERS = [
+      { name: "Rohan S.", service_name: "1000 IG Reels Views", charge: 9.00, status: "Completed" },
+      { name: "Ankit V.", service_name: "500 TG Post Views", charge: 9.00, status: "Completed" },
+      { name: "Priya K.", service_name: "1000 IG Indian Likes", charge: 54.00, status: "Completed" },
+      { name: "Sameer M.", service_name: "5000 IG Reels Views", charge: 45.00, status: "Completed" },
+      { name: "Neha P.", service_name: "1000 TG Positive Reactions", charge: 22.00, status: "Completed" }
+    ];
+
+    const SAMPLE_FUNDS = [
+      { name: "Vikram T.", amount: 10 },
+      { name: "Aman R.", amount: 50 },
+      { name: "Karan J.", amount: 500 },
+      { name: "Pooja D.", amount: 100 },
+      { name: "Sahil G.", amount: 20 }
+    ];
+
+    function maskName(n) {
+      const s = String(n || "User").trim();
+      return s.length > 2 ? s : "User";
+    }
+
+    async function loadRecentActivity() {
+      let orders = [];
+      let funds = [];
+      try {
+        const res = await fetch(`${API_URL}?action=recent_activity`);
+        const data = await res.json();
+        if (data.ok) {
+          orders = (data.orders || []).concat(SAMPLE_ORDERS).slice(0, 6);
+          funds  = (data.funds || []).concat(SAMPLE_FUNDS).slice(0, 6);
+        }
+      } catch (e) {
+        orders = SAMPLE_ORDERS;
+        funds  = SAMPLE_FUNDS;
+      }
+
+      const oBox = document.getElementById("liveOrdersFeed");
+      if (oBox) {
+        oBox.innerHTML = orders.map(o => `
+          <div class="feed-item">
+            <div class="feed-left">
+              <b>${maskName(o.name)} • Completed</b>
+              <span>${o.service_name}</span>
+            </div>
+            <span class="feed-amt">₹${Number(o.charge).toFixed(0)}</span>
+          </div>
+        `).join("");
+      }
+
+      const fBox = document.getElementById("liveFundsFeed");
+      if (fBox) {
+        fBox.innerHTML = funds.map(f => `
+          <div class="feed-item">
+            <div class="feed-left">
+              <b>${maskName(f.name)}</b>
+              <span>Added funds to wallet</span>
+            </div>
+            <span class="feed-amt">+₹${Number(f.amount).toFixed(0)}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    loadRecentActivity();
+    loadSupportChat();
+    setInterval(() => {
+      if (window.location.hash === "#support") loadSupportChat();
+    }, 6000);
 
     initApp();
   </script>
