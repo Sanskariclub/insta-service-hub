@@ -328,30 +328,6 @@
     .page.active { display: block; }
     .hidden { display: none !important; }
 
-    /* Live Chat Box */
-    .chat-box {
-      border: 1px solid var(--border); border-radius: 14px; background: #f8fffe;
-      height: 240px; overflow-y: auto; padding: 10px; margin-bottom: 10px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .chat-msg {
-      max-width: 82%; padding: 8px 11px; border-radius: 12px; font-size: 0.82rem; line-height: 1.4;
-      word-break: break-word;
-    }
-    .chat-user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 3px; }
-    .chat-admin { align-self: flex-start; background: #e2e8f0; color: var(--dark); border-bottom-left-radius: 3px; }
-    .chat-time { font-size: 0.65rem; opacity: 0.75; margin-top: 3px; display: block; text-align: right; }
-    .chat-form { display: flex; gap: 6px; align-items: center; }
-    .chat-input { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.86rem; }
-    .chat-icon-btn {
-      background: #e2e8f0; border: none; border-radius: 10px; padding: 9px 11px;
-      font-size: 1rem; cursor: pointer;
-    }
-    .chat-send-btn {
-      background: var(--primary); color: #fff; border: none; border-radius: 10px;
-      padding: 10px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-    }
-
     /* Live Feed Cards */
     .feed-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -363,6 +339,61 @@
     .feed-amt {
       background: #dcfce7; color: #15803d; font-weight: 800; font-size: 0.78rem;
       padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+    }
+
+    /* WhatsApp / Insta Style Support Chat */
+    .chat-shell {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+    .chat-header {
+      background: linear-gradient(135deg, #0f172a, #0f766e); color: #fff;
+      padding: 11px 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .chat-avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: #14b8a6;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem;
+    }
+    .chat-header b { display: block; font-size: 0.9rem; }
+    .chat-header small { font-size: 0.72rem; color: #99f6e4; }
+    .chat-box {
+      height: 280px; overflow-y: auto; padding: 12px 10px;
+      background: #efeae2;
+      background-image: radial-gradient(rgba(15,23,42,0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .chat-msg {
+      max-width: 82%; padding: 8px 12px; border-radius: 14px;
+      font-size: 0.85rem; font-weight: 700; line-height: 1.42;
+      word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .chat-user {
+      align-self: flex-end; background: #0d9488; color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-admin {
+      align-self: flex-start; background: #ffffff; color: #0f172a;
+      border-bottom-left-radius: 4px;
+    }
+    .chat-time {
+      font-size: 0.65rem; font-weight: 500; opacity: 0.75;
+      margin-top: 4px; display: block; text-align: right;
+    }
+    .chat-bar {
+      background: #f0f2f5; padding: 8px; display: flex; gap: 6px; align-items: center;
+    }
+    .chat-input {
+      flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #fff; font-size: 0.86rem; font-weight: 600; outline: none;
+    }
+    .chat-icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: #e2e8f0; font-size: 1.05rem; cursor: pointer;
+    }
+    .chat-send-btn {
+      background: #0d9488; color: #fff; border: none; border-radius: 999px;
+      padding: 10px 16px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
     }
   </style>
 </head>
@@ -417,7 +448,6 @@
           ⚠️ This platform is currently under maintenance. Please choose Instagram or Telegram services for instant delivery.
         </div>
 
-        <!-- UPDATED: Category + Service + Details Card -->
         <label>Category</label>
         <select id="catSelect" onchange="renderServiceDropdown()"></select>
 
@@ -684,17 +714,30 @@
         <a class="btn btn-tg" id="supportLink" href="#" target="_blank">Contact Support on Telegram</a>
       </div>
 
+      <!-- UPDATED WhatsApp / Insta Style Live Chat -->
       <div class="card">
         <h3>Live Support Chat</h3>
-        <div class="chat-box" id="supportChatBox">
-          <div class="chat-msg chat-admin">Hi! Send your message or screenshot here. Our team will reply shortly.</div>
-        </div>
-        <div id="chatFileTag" style="font-size:0.74rem;color:var(--primary);margin-bottom:6px;"></div>
-        <div class="chat-form">
-          <input type="file" id="chatFile" accept="image/*" class="hidden" onchange="document.getElementById('chatFileTag').textContent = this.files[0] ? '📎 ' + this.files[0].name : ''" />
-          <button type="button" class="chat-icon-btn" onclick="document.getElementById('chatFile').click()" title="Attach Screenshot">📎</button>
-          <input type="text" id="chatInput" class="chat-input" placeholder="Type your message..." />
-          <button type="button" class="chat-send-btn" onclick="sendSupportChat()">Send</button>
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div class="chat-avatar">IG</div>
+            <div>
+              <b>Insta Grow Support</b>
+              <small>● Online • Usually replies fast</small>
+            </div>
+          </div>
+          <div class="chat-box" id="supportChatBox">
+            <div class="chat-msg chat-admin">
+              Hi! Apna message ya screenshot yahan bhejein. Hamari team yahin reply degi.
+              <span class="chat-time">Support</span>
+            </div>
+          </div>
+          <div id="chatFileTag" style="font-size:0.74rem;color:var(--primary);padding:4px 12px 0;background:#f0f2f5;"></div>
+          <div class="chat-bar">
+            <input type="file" id="chatFile" accept="image/*" class="hidden" onchange="document.getElementById('chatFileTag').textContent = this.files[0] ? '📎 ' + this.files[0].name : ''" />
+            <button type="button" class="chat-icon-btn" onclick="document.getElementById('chatFile').click()" title="Attach Screenshot">📎</button>
+            <input type="text" id="chatInput" class="chat-input" placeholder="Message likhein..." onkeypress="if(event.key==='Enter')sendSupportChat()" />
+            <button type="button" class="chat-send-btn" onclick="sendSupportChat()">Send</button>
+          </div>
         </div>
         <div class="err" id="chatErr"></div>
       </div>
@@ -1304,19 +1347,24 @@
 
     setInterval(() => updateTotalOrderCounters(realTotalOrders), 60000);
 
-    // -------- SUPPORT LIVE CHAT --------
+    // -------- SUPPORT LIVE CHAT (WhatsApp / Insta Style) --------
     async function loadSupportChat() {
       if (!token) return;
       try {
-        const r = await api("support_messages");
-        if (!r.ok || !r.messages) return;
+        const res = await fetch(`${API_URL}?action=support_messages&t=${Date.now()}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token })
+        });
+        const r = await res.json();
+        if (!r.ok || !r.messages || !r.messages.length) return;
         const box = document.getElementById("supportChatBox");
-        if (!r.messages.length) return;
         box.innerHTML = r.messages.map(m => {
           const cls = m.sender === "user" ? "chat-user" : "chat-admin";
           const safeMsg = String(m.message || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
           const photoTag = Number(m.has_photo) ? "📷 " : "";
-          return `<div class="chat-msg ${cls}">${photoTag}${safeMsg}<span class="chat-time">${m.created_at ? m.created_at.slice(11, 16) : ''}</span></div>`;
+          const tick = m.sender === "user" ? " ✓✓" : "";
+          return `<div class="chat-msg ${cls}">${photoTag}${safeMsg}<span class="chat-time">${m.created_at ? m.created_at.slice(11, 16) : ''}${tick}</span></div>`;
         }).join("");
         box.scrollTop = box.scrollHeight;
       } catch (e) {}
@@ -1334,7 +1382,7 @@
       errEl.textContent = "";
 
       if (!msg && !fileInput.files.length) {
-        errEl.textContent = "Please type a message or attach a screenshot.";
+        errEl.textContent = "Message likhein ya screenshot attach karein.";
         return;
       }
 
@@ -1345,7 +1393,7 @@
 
       const res = await fetch(`${API_URL}?action=support_send`, { method: "POST", body: fd });
       const r = await res.json();
-      if (!r.ok) { errEl.textContent = r.error || "Could not send message."; return; }
+      if (!r.ok) { errEl.textContent = r.error || "Send nahi hua. Dobara try karein."; return; }
 
       input.value = "";
       fileInput.value = "";
@@ -1354,18 +1402,15 @@
     }
 
     // -------- LIVE RECENT ORDERS & ADD FUNDS FEED (MASKED ID + AUTO ROTATE) --------
-    // -------- MASKED USER ID (shuru ke 5 digits + xxxxx) --------
     function maskUserId(uid) {
       const clean = String(Math.abs(Number(uid) || 0)).replace(/\D/g, "");
       if (clean.length >= 5) {
         return clean.slice(0, 5) + "xxxxx";
       }
-      // Chhoti/guest ID ke liye fallback
       const padded = (clean + "84920").slice(0, 5);
       return padded + "xxxxx";
     }
 
-    // Har 15 minute me slot change hoga (deterministic random order)
     function getSeededPick(pool, count, slotOffset = 0) {
       const slot = Math.floor(Date.now() / (15 * 60 * 1000)) + slotOffset;
       const copy = [...pool];
@@ -1414,7 +1459,6 @@
         }
       } catch (e) {}
 
-      // Real data upar + har 15 min me rotate hone wala pool neeche
       const orders = realOrders.concat(getSeededPick(ORDER_POOL, 6, 1)).slice(0, 6);
       const funds  = realFunds.concat(getSeededPick(FUND_POOL, 6, 7)).slice(0, 6);
 
@@ -1446,7 +1490,6 @@
     }
 
     loadRecentActivity();
-    // Har 15 min me auto-refresh
     setInterval(loadRecentActivity, 15 * 60 * 1000);
 
     loadSupportChat();
