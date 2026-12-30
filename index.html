@@ -3,7 +3,7 @@
 <head>
   <script>
     const API_URL      = "https://gamechngrz.shop/smm/smm_api.php";
-    const BOT_USERNAME = "trackerpyy_bot";   // without @
+    const BOT_USERNAME = "InstaOnlineBot";   // without @
     const SUPPORT_USER = "igbotonline";      // without @
     const UPI_ID       = "pawan87@ptyes";
     const QR_IMAGE_URL = "https://jpcdn.it/img/1e97abc968caed4716525d97e84ed2f7.jpg";
@@ -396,11 +396,68 @@
       padding: 10px 16px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
     }
 
-    /* ✅ NEW: Chat Image Preview */
     .chat-img {
       display: block; max-width: 100%; max-height: 220px;
       border-radius: 10px; margin-bottom: 5px; cursor: pointer;
     }
+
+    /* ✅ NEW: Custom Mobile-Friendly Dropdown (AirSMM Style) */
+    .cselect-wrap { position: relative; width: 100%; }
+    .cselect-btn {
+      width: 100%; padding: 11px 36px 11px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #f8fffe; color: var(--text);
+      font-size: 0.88rem; font-weight: 600; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 7px; position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cselect-btn.open, .cselect-btn:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+      outline: none;
+    }
+    .cselect-label {
+      flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: flex; align-items: center; gap: 6px; min-width: 0;
+    }
+    .cselect-label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cselect-arrow {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 0.72rem; color: var(--muted); transition: transform 0.2s ease;
+      pointer-events: none;
+    }
+    .cselect-btn.open .cselect-arrow { transform: translateY(-50%) rotate(180deg); color: var(--primary); }
+
+    .cselect-list {
+      display: none; margin-top: 6px; width: 100%;
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      max-height: 260px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      padding: 6px; z-index: 25;
+    }
+    .cselect-list.open { display: block; }
+
+    .cselect-opt {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      padding: 10px 11px; border-radius: 10px; text-align: left; cursor: pointer;
+      font-size: 0.83rem; font-weight: 600; line-height: 1.42;
+      display: block; word-break: break-word; margin-bottom: 3px;
+      transition: background 0.12s ease;
+    }
+    .cselect-opt:last-child { margin-bottom: 0; }
+    .cselect-opt:hover { background: #f0fdfa; }
+    .cselect-opt.active {
+      background: var(--primary-grad); color: #fff;
+    }
+    .cselect-opt.disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .srv-id-badge {
+      display: inline-block; background: var(--dark); color: #fff;
+      font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      margin-right: 4px; vertical-align: middle; flex-shrink: 0;
+    }
+    .cselect-opt.active .srv-id-badge { background: rgba(255,255,255,0.22); color: #fff; }
+    .srv-price-tag { color: var(--primary); font-weight: 800; }
+    .cselect-opt.active .srv-price-tag { color: #ccfbf1; }
   </style>
 </head>
 <body>
@@ -408,7 +465,7 @@
   <div class="topbar">
     <div class="logo">Insta <span>Grow Service</span></div>
     <div class="top-right">
-      <button class="login-top-btn hidden" id="loginTopBtn" onclick="openAuthModal()">Signup (₹20 Free)</button>
+      <button class="login-top-btn" id="loginTopBtn" onclick="openAuthModal()">Signup (₹20 Free)</button>
       <div class="bal-pill hidden" id="balPill">
         <span id="topBal">₹0.00</span>
         <button class="bal-plus" onclick="switchPage('topup')">+</button>
@@ -454,11 +511,26 @@
           ⚠️ This platform is currently under maintenance. Please choose Instagram or Telegram services for instant delivery.
         </div>
 
+        <!-- ✅ UPDATED: Custom Category & Service Dropdowns -->
         <label>Category</label>
-        <select id="catSelect" onchange="renderServiceDropdown()"></select>
+        <select id="catSelect" class="hidden" onchange="renderServiceDropdown()"></select>
+        <div class="cselect-wrap" id="catWrap">
+          <button type="button" class="cselect-btn" id="catBtn" onclick="toggleCustomDD('cat')">
+            <span class="cselect-label" id="catBtnTxt">All Categories</span>
+            <span class="cselect-arrow">▼</span>
+          </button>
+          <div class="cselect-list" id="catList"></div>
+        </div>
 
         <label>Service</label>
-        <select id="srvSelect" onchange="updateOrderCalc()"></select>
+        <select id="srvSelect" class="hidden" onchange="updateOrderCalc()"></select>
+        <div class="cselect-wrap" id="srvWrap">
+          <button type="button" class="cselect-btn" id="srvBtn" onclick="toggleCustomDD('srv')">
+            <span class="cselect-label" id="srvBtnTxt">Select service...</span>
+            <span class="cselect-arrow">▼</span>
+          </button>
+          <div class="cselect-list" id="srvList"></div>
+        </div>
 
         <div class="srv-details-card" id="srvDetailsCard">
           <div class="srv-details-title">Service Details</div>
@@ -718,7 +790,7 @@
         <a class="btn btn-tg" id="supportLink" href="#" target="_blank">Contact Support on Telegram</a>
       </div>
 
-      <!-- ✅ UPDATED Live Support Chat (Full English + Photo Preview) -->
+      <!-- Live Support Chat -->
       <div class="card">
         <h3>Live Support Chat</h3>
         <div class="chat-shell">
@@ -878,13 +950,14 @@
       document.getElementById("pay-qr").classList.toggle("active", tab === "qr");
     }
 
+    // ✅ UPDATED: Signup button always visible
     function applyUserUI(u) {
       const balStr = "₹" + Number(u.balance || 0).toFixed(2);
       isGuestUser = Boolean(u.is_guest || Number(u.user_id) < 0);
       realTotalOrders = Number(u.total_orders || 0);
 
       if (isGuestUser) {
-        document.getElementById("loginTopBtn").classList.toggle("hidden", isLoginSkipped());
+        document.getElementById("loginTopBtn").classList.remove("hidden");
         document.getElementById("balPill").classList.remove("hidden");
         document.getElementById("balLabel").textContent = "Guest Balance (Link Telegram to save):";
         document.getElementById("dId").textContent = "Guest ID: " + u.user_id;
@@ -909,9 +982,10 @@
       document.getElementById("uidTxt").textContent = u.user_id;
     }
 
+    // ✅ UPDATED: Signup button visible on guest too
     function applyGuestUI() {
       isGuestUser = true;
-      document.getElementById("loginTopBtn").classList.toggle("hidden", isLoginSkipped());
+      document.getElementById("loginTopBtn").classList.remove("hidden");
       document.getElementById("balPill").classList.add("hidden");
       document.getElementById("uName").textContent = "Guest";
       document.getElementById("dName").textContent = "Guest";
@@ -993,10 +1067,10 @@
       document.getElementById("authModal").classList.remove("open");
     }
 
+    // ✅ UPDATED: Signup button hidden nahi hoga skip ke baad
     async function skipLogin12h() {
       localStorage.setItem(SKIP_KEY, String(Date.now() + 12 * 60 * 60 * 1000));
       closeAuthModal();
-      document.getElementById("loginTopBtn").classList.add("hidden");
       await ensureGuestSession();
       await initApp();
       if (pendingPage) {
@@ -1084,16 +1158,45 @@
       }).join("");
     }
 
-    function renderCategories() {
+    // ✅ NEW: Custom Dropdown Functions
+    function toggleCustomDD(which) {
+      const btn = document.getElementById(which + "Btn");
+      const list = document.getElementById(which + "List");
+      const other = which === "cat" ? "srv" : "cat";
+      document.getElementById(other + "Btn").classList.remove("open");
+      document.getElementById(other + "List").classList.remove("open");
+      btn.classList.toggle("open");
+      list.classList.toggle("open");
+    }
+
+    function closeAllCustomDD() {
+      ["cat", "srv"].forEach(w => {
+        const b = document.getElementById(w + "Btn");
+        const l = document.getElementById(w + "List");
+        if (b) b.classList.remove("open");
+        if (l) l.classList.remove("open");
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".cselect-wrap")) closeAllCustomDD();
+    });
+
+    function selectCategory(val) {
       const catSel = document.getElementById("catSelect");
-      if (!catSel) return;
-      const cats = [...new Set(services
-        .filter(s => activePlat === "All" || s.platform === activePlat)
-        .map(s => s.category || s.platform)
-      )];
-      catSel.innerHTML = `<option value="All">All Categories</option>` +
-        cats.map(c => `<option value="${c}">${c}</option>`).join("");
-      activeCat = "All";
+      catSel.value = val;
+      activeCat = val;
+      document.getElementById("catBtnTxt").innerHTML = `<span>${val === "All" ? "All Categories" : val}</span>`;
+      closeAllCustomDD();
+      renderCategories(val);
+      renderServiceDropdown();
+    }
+
+    function selectService(sid) {
+      const srvSel = document.getElementById("srvSelect");
+      srvSel.value = sid;
+      closeAllCustomDD();
+      renderServiceDropdown(sid);
     }
 
     function setPlat(p) {
@@ -1103,9 +1206,39 @@
       renderServiceDropdown();
     }
 
-    function renderServiceDropdown() {
+    function renderCategories(selectedVal = "All") {
+      const catSel = document.getElementById("catSelect");
+      const catList = document.getElementById("catList");
+      if (!catSel || !catList) return;
+
+      const cats = [...new Set(services
+        .filter(s => activePlat === "All" || s.platform === activePlat)
+        .map(s => s.category || s.platform)
+      )];
+
+      const allCats = ["All", ...cats];
+      if (!allCats.includes(selectedVal)) selectedVal = "All";
+      activeCat = selectedVal;
+
+      catSel.innerHTML = allCats.map(c =>
+        `<option value="${c}" ${c === selectedVal ? "selected" : ""}>${c === "All" ? "All Categories" : c}</option>`
+      ).join("");
+
+      document.getElementById("catBtnTxt").innerHTML =
+        `<span>${selectedVal === "All" ? "All Categories" : selectedVal}</span>`;
+
+      catList.innerHTML = allCats.map(c => {
+        const label = c === "All" ? "All Categories" : c;
+        const safe = c.replace(/'/g, "\\'");
+        return `<button type="button" class="cselect-opt ${c === selectedVal ? "active" : ""}" onclick="selectCategory('${safe}')">${label}</button>`;
+      }).join("");
+    }
+
+    function renderServiceDropdown(keepSid = null) {
       const q = document.getElementById("srvSearch").value.toLowerCase();
       const catSel = document.getElementById("catSelect");
+      const srvSel = document.getElementById("srvSelect");
+      const srvList = document.getElementById("srvList");
       activeCat = catSel ? catSel.value : "All";
 
       const filtered = services.filter(s =>
@@ -1113,16 +1246,40 @@
         (activeCat === "All" || (s.category || s.platform) === activeCat) &&
         (s.name.toLowerCase().includes(q) || String(s.id).toLowerCase().includes(q) || s.platform.toLowerCase().includes(q))
       );
-      document.getElementById("srvSelect").innerHTML = filtered.map(s => {
+
+      let chosen = keepSid && filtered.some(s => String(s.id) === String(keepSid))
+        ? String(keepSid)
+        : (filtered[0] ? String(filtered[0].id) : "");
+
+      srvSel.innerHTML = filtered.map(s => {
         const m = isMaintPlatform(s.platform);
-        return `<option value="${s.id}" ${m ? 'disabled' : ''}>#${s.id} — ${s.name} — ${m ? 'Maintenance' : '₹' + s.rate + '/1K'}</option>`;
+        return `<option value="${s.id}" ${String(s.id) === chosen ? "selected" : ""} ${m ? "disabled" : ""}>#${s.id} — ${s.name}</option>`;
       }).join("");
+
+      const activeSrv = filtered.find(s => String(s.id) === chosen);
+      if (activeSrv) {
+        document.getElementById("srvBtnTxt").innerHTML =
+          `<span class="srv-id-badge">${activeSrv.id}</span><span>${activeSrv.name}</span>`;
+      } else {
+        document.getElementById("srvBtnTxt").innerHTML = `<span>No service found</span>`;
+      }
+
+      srvList.innerHTML = filtered.map(s => {
+        const m = isMaintPlatform(s.platform);
+        const isAct = String(s.id) === chosen;
+        const priceTxt = m ? "Under Maintenance" : `<span class="srv-price-tag">₹${s.rate}/1K</span>`;
+        const safeId = String(s.id).replace(/'/g, "\\'");
+        return `<button type="button" class="cselect-opt ${isAct ? "active" : ""} ${m ? "disabled" : ""}" ${m ? "disabled" : `onclick="selectService('${safeId}')"`}>
+          <span class="srv-id-badge">${s.id}</span> ${s.name} — ${priceTxt}
+        </button>`;
+      }).join("");
+
       updateOrderCalc();
     }
 
     function updateOrderCalc() {
       const sid = document.getElementById("srvSelect").value;
-      const srv = services.find(s => s.id === sid);
+      const srv = services.find(s => String(s.id) === String(sid));
       const maintBox = document.getElementById("maintNotice");
       const btn = document.getElementById("submitOrderBtn");
 
@@ -1160,7 +1317,7 @@
         else { openAuthModal('home'); return; }
       }
       const sid = document.getElementById("srvSelect").value;
-      const srv = services.find(s => s.id === sid);
+      const srv = services.find(s => String(s.id) === String(sid));
       const msgEl = document.getElementById("orderMsg");
       msgEl.style.color = "#dc2626";
 
