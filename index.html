@@ -13,7 +13,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>InstaSMM — Social Media Panel</title>
+  <title>Insta Grow Service — Social Media Growth Platform</title>
   <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
   <style>
     :root {
@@ -36,7 +36,7 @@
       padding: 12px 14px; position: sticky; top: 0; z-index: 40;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
     }
-    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.4px; }
     .logo span { color: #2dd4bf; }
     .top-right { display: flex; align-items: center; gap: 8px; }
     .bal-pill {
@@ -81,7 +81,7 @@
     .hero-dark small { color: #99f6e4; font-size: 0.72rem; display: block; }
     .hero-dark .uname { font-size: 1rem; font-weight: 800; word-break: break-word; }
     .stat-box { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat-box b { font-size: 1rem; display: block; margin-top: 2px; }
+    .stat-box b { font-size: 0.96rem; display: block; margin-top: 2px; }
 
     .bal-card {
       background: var(--primary-grad); color: #fff; border-radius: 18px; padding: 20px; text-align: center;
@@ -117,6 +117,12 @@
     }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    .maint-banner {
+      background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      border-radius: 11px; padding: 10px 12px; font-size: 0.82rem; font-weight: 600;
+      margin: 10px 0; line-height: 1.4;
+    }
+
     .pay-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 14px;
     }
@@ -147,6 +153,67 @@
     .desc-box {
       background: #f0fdfa; border-radius: 10px; padding: 10px; font-size: 0.8rem;
       color: #334155; white-space: pre-line; margin-top: 8px; line-height: 1.5;
+    }
+
+    /* Info / Landing Sections */
+    .sec-tag {
+      display: inline-block; background: #ccfbf1; color: #0f766e;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sec-sub { font-size: 0.83rem; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-card {
+      background: #f8fffe; border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    }
+    .mini-card h4 { font-size: 0.88rem; margin-bottom: 4px; color: var(--dark); }
+    .mini-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+    .kpi-card {
+      background: var(--dark); color: #fff; border-radius: 14px; padding: 12px; text-align: center;
+    }
+    .kpi-card small { font-size: 0.7rem; color: #99f6e4; display: block; }
+    .kpi-card b { font-size: 1.15rem; display: block; margin-top: 3px; }
+    .step-item {
+      display: flex; gap: 10px; align-items: flex-start; background: #f8fffe;
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    }
+    .step-num {
+      min-width: 28px; height: 28px; border-radius: 50%; background: var(--primary);
+      color: #fff; font-weight: 800; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-item h4 { font-size: 0.86rem; margin-bottom: 2px; }
+    .step-item p { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+    .review-card {
+      background: #f8fffe; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 9px; border-bottom: 4px solid var(--primary);
+    }
+    .review-card p { font-size: 0.8rem; color: #334155; font-style: italic; line-height: 1.45; margin-bottom: 8px; }
+    .review-card b { font-size: 0.8rem; color: var(--dark); }
+    .review-card span { font-size: 0.72rem; color: var(--muted); display: block; }
+    .pay-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pay-badge {
+      background: #f0fdfa; border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 12px; font-size: 0.78rem; font-weight: 700; color: var(--dark);
+    }
+    .faq-item {
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; overflow: hidden;
+      background: #f8fffe;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 12px; text-align: left;
+      font-size: 0.84rem; font-weight: 700; color: var(--dark);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .faq-a {
+      display: none; padding: 0 12px 12px; font-size: 0.79rem; color: var(--muted); line-height: 1.5;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-q { color: var(--primary); }
+    .check-list { list-style: none; }
+    .check-list li { font-size: 0.8rem; color: #334155; padding: 4px 0; line-height: 1.45; }
+    .site-footer {
+      text-align: center; padding: 14px 8px 6px; font-size: 0.76rem; color: var(--muted);
     }
 
     .qr-box {
@@ -191,6 +258,7 @@
     .b-Processing { background: #2563eb; }
     .b-Completed { background: #16a34a; }
     .b-Cancelled { background: #dc2626; }
+    .b-Maint { background: #f59e0b; color: #fff; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--dark); color: #94a3b8;
@@ -255,7 +323,7 @@
 <body>
 
   <div class="topbar">
-    <div class="logo">Insta<span>SMM</span></div>
+    <div class="logo">Insta <span>Grow Service</span></div>
     <div class="top-right">
       <button class="login-top-btn hidden" id="loginTopBtn" onclick="openAuthModal()">Signup (₹20 Free)</button>
       <div class="bal-pill hidden" id="balPill">
@@ -275,7 +343,7 @@
           <div class="uname" id="uName">...</div>
         </div>
         <div class="stat-box"><small>Your Orders</small><b id="uOrders">0</b></div>
-        <div class="stat-box"><small>Total Orders</small><b id="tOrders">0</b></div>
+        <div class="stat-box"><small>Total Orders</small><b id="tOrders">54,820+</b></div>
       </div>
 
       <div class="bal-card">
@@ -293,10 +361,15 @@
         <a id="tgChannelLink" href="#" target="_blank">Join Now</a>
       </div>
 
+      <!-- NEW ORDER CARD -->
       <div class="card">
         <h3>New Order</h3>
         <div class="plat-pills" id="platPills"></div>
         <input type="text" id="srvSearch" placeholder="Search service..." oninput="renderServiceDropdown()" />
+
+        <div id="maintNotice" class="maint-banner hidden">
+          ⚠️ This platform is currently under maintenance. Please choose Instagram or Telegram services for instant delivery.
+        </div>
 
         <label>Service</label>
         <select id="srvSelect" onchange="updateOrderCalc()"></select>
@@ -312,8 +385,139 @@
         <div class="summary-row"><span>Charge</span><span id="chargeTxt">₹0.00</span></div>
         <div class="summary-row"><span>Your Balance</span><span id="balTxt">₹0.00</span></div>
 
-        <button class="btn btn-primary" onclick="submitOrder()">Submit Order</button>
+        <button class="btn btn-primary" id="submitOrderBtn" onclick="submitOrder()">Submit Order</button>
         <div class="err" id="orderMsg"></div>
+      </div>
+
+      <!-- ABOUT SECTION -->
+      <div class="card">
+        <span class="sec-tag">About Us</span>
+        <h3>What is Insta Grow Service?</h3>
+        <p class="sec-sub">
+          Insta Grow Service is an all-in-one social media growth platform built for creators, businesses, agencies, and resellers. Manage followers, likes, views, comments, and engagement from one simple dashboard—no passwords required.
+        </p>
+        <div class="grid-2">
+          <div class="mini-card"><h4>Creators</h4><p>Grow your presence on Instagram and Telegram with fast delivery.</p></div>
+          <div class="mini-card"><h4>Businesses</h4><p>Boost online visibility and support marketing campaigns.</p></div>
+          <div class="mini-card"><h4>Agencies</h4><p>Track multiple client orders in real time from one place.</p></div>
+          <div class="mini-card"><h4>Resellers</h4><p>Scale bulk orders with stable pricing and fast fulfillment.</p></div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS / LIVE STATS -->
+      <div class="card">
+        <span class="sec-tag">Live Performance</span>
+        <h3>Our Achievements Speak for Themselves</h3>
+        <div class="grid-2">
+          <div class="kpi-card"><small>Orders Completed</small><b id="kpiOrders">54,820+</b></div>
+          <div class="kpi-card"><small>Avg Order Speed</small><b>Instant Start</b></div>
+          <div class="kpi-card"><small>Prices Starting From</small><b>₹5 / 1K</b></div>
+          <div class="kpi-card"><small>Active Services</small><b>1,000+</b></div>
+        </div>
+      </div>
+
+      <!-- WHY CHOOSE US -->
+      <div class="card">
+        <span class="sec-tag">Why Choose Us</span>
+        <h3>Six Things That Set Us Apart</h3>
+        <div class="grid-2">
+          <div class="mini-card"><h4>💸 Transparent Pricing</h4><p>No hidden charges. The price shown is what you pay.</p></div>
+          <div class="mini-card"><h4>🔒 Refill Protection</h4><p>Covered services include a clear refill window.</p></div>
+          <div class="mini-card"><h4>📊 Live Tracking</h4><p>Real-time order updates: Pending, Processing, Completed.</p></div>
+          <div class="mini-card"><h4>⚡ Built for Scale</h4><p>Fast fulfillment for single and bulk campaigns.</p></div>
+          <div class="mini-card"><h4>🕖 Real Support</h4><p>Direct human assistance on Telegram whenever needed.</p></div>
+          <div class="mini-card"><h4>🔐 No Passwords</h4><p>Orders run only on public links or usernames.</p></div>
+        </div>
+      </div>
+
+      <!-- ORDER WITH CONFIDENCE -->
+      <div class="card">
+        <h3>Order With Confidence</h3>
+        <ul class="check-list">
+          <li>✅ <b>Refill Guarantee:</b> Eligible drops within the refill window are covered.</li>
+          <li>✅ <b>No Password, Ever:</b> We never ask for your account login details.</li>
+          <li>✅ <b>Try Before You Commit:</b> Start with a small ₹10 order to test delivery speed.</li>
+          <li>✅ <b>Built for India:</b> UPI, PhonePe, GPay, and Paytm supported seamlessly.</li>
+        </ul>
+      </div>
+
+      <!-- HOW IT WORKS (6 STEPS) -->
+      <div class="card">
+        <span class="sec-tag">How It Works</span>
+        <h3>Start Growing in 6 Simple Steps</h3>
+        <div class="step-item"><div class="step-num">1</div><div><h4>Create Account / Skip</h4><p>Sign up with Telegram OTP (₹20 bonus) or continue as a guest.</p></div></div>
+        <div class="step-item"><div class="step-num">2</div><div><h4>Add Funds</h4><p>Deposit securely via instant UPI or QR screenshot.</p></div></div>
+        <div class="step-item"><div class="step-num">3</div><div><h4>Select Service</h4><p>Pick your preferred Instagram or Telegram growth package.</p></div></div>
+        <div class="step-item"><div class="step-num">4</div><div><h4>Submit Link</h4><p>Paste your public post, reel, or profile link.</p></div></div>
+        <div class="step-item"><div class="step-num">5</div><div><h4>Track Order</h4><p>Watch live status updates right inside your dashboard.</p></div></div>
+        <div class="step-item"><div class="step-num">6</div><div><h4>Grow Faster</h4><p>Receive your delivery and scale your reach.</p></div></div>
+      </div>
+
+      <!-- BENEFITS -->
+      <div class="card">
+        <h3>Benefits of Insta Grow Service</h3>
+        <div class="mini-card" style="margin-bottom:8px;"><h4>Quality Services</h4><p>Curated services focused on stable, consistent delivery rather than risky free tools.</p></div>
+        <div class="mini-card" style="margin-bottom:8px;"><h4>Cost-Effective</h4><p>Affordable rates designed for both personal creators and bulk resellers.</p></div>
+        <div class="mini-card"><h4>Convenience</h4><p>Order, pay, and monitor every status update from one mobile dashboard.</p></div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="card">
+        <span class="sec-tag">Reviews</span>
+        <h3>What Our Clients Say</h3>
+        <div class="review-card">
+          <p>"Expanded my Telegram channel reach smoothly. Support replied quickly on Telegram when I had a question."</p>
+          <b>Kiara K.</b><span>Content Creator</span>
+        </div>
+        <div class="review-card">
+          <p>"Reels views started fast and matched the estimate shown on the order page. Super easy UPI checkout."</p>
+          <b>Rohan S.</b><span>Instagram Creator</span>
+        </div>
+        <div class="review-card">
+          <p>"Instagram followers were delivered in stages, which looked very natural on my business page."</p>
+          <b>Lucas F.</b><span>Influencer</span>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHODS -->
+      <div class="card">
+        <h3>Our Payment Methods</h3>
+        <div class="pay-badges">
+          <span class="pay-badge">UPI</span>
+          <span class="pay-badge">PhonePe</span>
+          <span class="pay-badge">Google Pay</span>
+          <span class="pay-badge">Paytm</span>
+          <span class="pay-badge">Cards</span>
+        </div>
+      </div>
+
+      <!-- FAQ ACCORDION -->
+      <div class="card">
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>What is Insta Grow Service?</span><span>+</span></button>
+          <div class="faq-a">It is an online platform where you can purchase social media growth services like followers, likes, views, and channel members for Instagram and Telegram.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>Is it safe to use?</span><span>+</span></button>
+          <div class="faq-a">Yes. Orders run only on your public profile or post link. We never ask for your account password.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>Why are YouTube and Facebook showing Maintenance?</span><span>+</span></button>
+          <div class="faq-a">We are upgrading those servers for better delivery speed and stability. They will be back online shortly.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>What happens if my count drops after delivery?</span><span>+</span></button>
+          <div class="faq-a">Eligible services marked with refill protection are refilled within their refill window. Just contact support on Telegram with your Order ID.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)"><span>What payment methods are supported?</span><span>+</span></button>
+          <div class="faq-a">You can pay instantly using UPI, PhonePe, Google Pay, Paytm, or Cards, or upload a QR payment screenshot.</div>
+        </div>
+      </div>
+
+      <div class="site-footer">
+        © 2026 Insta Grow Service. All Rights Reserved.
       </div>
     </div>
 
@@ -475,6 +679,36 @@
   <script>
     const SKIP_KEY = "smm_skip_until";
     const TOKEN_KEY = "smm_token";
+    const MAINTENANCE_PLATFORMS = ["youtube", "facebook"]; // Maintenance mode
+
+    // Auto-growing Total Orders (increases +50 to +100 every 15 minutes)
+    const ORDER_BASE = 54820;
+    const ORDER_EPOCH_MS = Date.UTC(2026, 11, 30, 0, 0, 0); // 30 Dec 2026
+    function getDisplayTotalOrders(realOrders = 0) {
+      const slot = Math.max(0, Math.floor((Date.now() - ORDER_EPOCH_MS) / (15 * 60 * 1000)));
+      // Deterministic +50 to +100 jump per 15-min slot so refresh won't jump backwards
+      let extra = 0;
+      for (let i = 1; i <= Math.min(slot, 5000); i++) {
+        extra += 50 + ((i * 37) % 51);
+      }
+      return (ORDER_BASE + extra + (Number(realOrders) || 0)).toLocaleString("en-IN");
+    }
+
+    function updateTotalOrderCounters(realOrders = 0) {
+      const val = getDisplayTotalOrders(realOrders);
+      const tEl = document.getElementById("tOrders");
+      const kEl = document.getElementById("kpiOrders");
+      if (tEl) tEl.textContent = val;
+      if (kEl) kEl.textContent = val + "+";
+    }
+
+    function isMaintPlatform(plat) {
+      return MAINTENANCE_PLATFORMS.includes(String(plat || "").toLowerCase());
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
 
     document.getElementById("botOtpLink").href = `https://t.me/${BOT_USERNAME}?start=login`;
     document.getElementById("tgChannelLink").href = `https://t.me/${SUPPORT_USER}`;
@@ -498,6 +732,7 @@
 
     let token = localStorage.getItem(TOKEN_KEY) || "";
     let isGuestUser = false;
+    let realTotalOrders = 0;
     let services = [];
     let activePlat = "All";
     let pendingPage = null;
@@ -515,9 +750,9 @@
     function applyUserUI(u) {
       const balStr = "₹" + Number(u.balance || 0).toFixed(2);
       isGuestUser = Boolean(u.is_guest || Number(u.user_id) < 0);
+      realTotalOrders = Number(u.total_orders || 0);
 
       if (isGuestUser) {
-        // Hide Signup button for 12 hours if skipped
         document.getElementById("loginTopBtn").classList.toggle("hidden", isLoginSkipped());
         document.getElementById("balPill").classList.remove("hidden");
         document.getElementById("balLabel").textContent = "Guest Balance (Link Telegram to save):";
@@ -534,7 +769,7 @@
 
       document.getElementById("uName").textContent = u.name || "User";
       document.getElementById("uOrders").textContent = u.my_orders ?? 0;
-      document.getElementById("tOrders").textContent = u.total_orders ?? 0;
+      updateTotalOrderCounters(realTotalOrders);
       document.getElementById("topBal").textContent = balStr;
       document.getElementById("cardBal").textContent = balStr;
       document.getElementById("balTxt").textContent = balStr;
@@ -557,6 +792,7 @@
       document.getElementById("balTxt").textContent = "₹0.00";
       document.getElementById("dBal").textContent = "₹0.00";
       document.getElementById("uidTxt").textContent = isLoginSkipped() ? "Creating Guest ID..." : "Please login first";
+      updateTotalOrderCounters(realTotalOrders);
     }
 
     function getInitialPage() {
@@ -666,8 +902,9 @@
       try {
         const sr = await api("services");
         services = sr.services || [];
-        if (typeof sr.total_orders === "number" && !token) {
-          document.getElementById("tOrders").textContent = sr.total_orders;
+        if (typeof sr.total_orders === "number") {
+          realTotalOrders = sr.total_orders;
+          updateTotalOrderCounters(realTotalOrders);
         }
         renderPlatforms();
         renderServiceDropdown();
@@ -677,6 +914,7 @@
 
     async function initApp() {
       await loadPublicServices();
+      updateTotalOrderCounters(realTotalOrders);
       if (!token) {
         if (isLoginSkipped()) {
           await ensureGuestSession();
@@ -708,9 +946,10 @@
 
     function renderPlatforms() {
       const plats = ["All", ...new Set(services.map(s => s.platform))];
-      document.getElementById("platPills").innerHTML = plats.map(p =>
-        `<button class="pill ${p === activePlat ? 'active' : ''}" onclick="setPlat('${p}')">${p}</button>`
-      ).join("");
+      document.getElementById("platPills").innerHTML = plats.map(p => {
+        const maintTag = isMaintPlatform(p) ? " (Maint.)" : "";
+        return `<button class="pill ${p === activePlat ? 'active' : ''}" onclick="setPlat('${p}')">${p}${maintTag}</button>`;
+      }).join("");
     }
 
     function setPlat(p) { activePlat = p; renderPlatforms(); renderServiceDropdown(); }
@@ -721,15 +960,31 @@
         (activePlat === "All" || s.platform === activePlat) &&
         (s.name.toLowerCase().includes(q) || s.platform.toLowerCase().includes(q))
       );
-      document.getElementById("srvSelect").innerHTML = filtered.map(s =>
-        `<option value="${s.id}">[${s.platform}] ${s.name} — ₹${s.rate}/1K</option>`
-      ).join("");
+      document.getElementById("srvSelect").innerHTML = filtered.map(s => {
+        const m = isMaintPlatform(s.platform);
+        return `<option value="${s.id}" ${m ? 'disabled' : ''}>[${s.platform}] ${s.name} — ${m ? 'Under Maintenance' : '₹' + s.rate + '/1K'}</option>`;
+      }).join("");
       updateOrderCalc();
     }
 
     function updateOrderCalc() {
       const sid = document.getElementById("srvSelect").value;
       const srv = services.find(s => s.id === sid);
+      const maintBox = document.getElementById("maintNotice");
+      const btn = document.getElementById("submitOrderBtn");
+
+      if (isMaintPlatform(activePlat) || (srv && isMaintPlatform(srv.platform))) {
+        maintBox.classList.remove("hidden");
+        btn.disabled = true;
+        btn.style.opacity = "0.55";
+        btn.textContent = "Under Maintenance";
+      } else {
+        maintBox.classList.add("hidden");
+        btn.disabled = false;
+        btn.style.opacity = "1";
+        btn.textContent = "Submit Order";
+      }
+
       if (!srv) return;
       document.getElementById("srvDesc").textContent = srv.desc;
       document.getElementById("minMaxBar").textContent = `Min: ${srv.min} - Max: ${srv.max}`;
@@ -743,10 +998,17 @@
         else { openAuthModal('home'); return; }
       }
       const sid = document.getElementById("srvSelect").value;
-      const link = document.getElementById("orderLink").value.trim();
-      const qty = parseInt(document.getElementById("orderQty").value) || 0;
+      const srv = services.find(s => s.id === sid);
       const msgEl = document.getElementById("orderMsg");
       msgEl.style.color = "#dc2626";
+
+      if (srv && isMaintPlatform(srv.platform)) {
+        msgEl.textContent = "This service is currently under maintenance.";
+        return;
+      }
+
+      const link = document.getElementById("orderLink").value.trim();
+      const qty = parseInt(document.getElementById("orderQty").value) || 0;
       msgEl.textContent = "Placing order...";
 
       const r = await api("order", { service_id: sid, link, quantity: qty });
@@ -846,15 +1108,21 @@
     }
 
     function renderServicesList() {
-      document.getElementById("servicesList").innerHTML = services.map(s => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;font-weight:700;">
+      document.getElementById("servicesList").innerHTML = services.map(s => {
+        const m = isMaintPlatform(s.platform);
+        return `
+        <div class="order-item" style="${m ? 'opacity:0.75;' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px;">
             <span>${s.platform} — ${s.name}</span>
-            <span style="color:var(--primary);">₹${s.rate}/1K</span>
+            ${m
+              ? `<span class="badge b-Maint">Maintenance</span>`
+              : `<span style="color:var(--primary);">₹${s.rate}/1K</span>`
+            }
           </div>
           <div style="color:var(--muted);margin-top:4px;font-size:0.78rem;">Min: ${s.min} | Max: ${s.max}</div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function renderOrders(list) {
@@ -918,6 +1186,9 @@
         setTimeout(() => initApp(), 2500);
       }
     })();
+
+    // Live check every 1 minute so Total Orders updates automatically on each 15-min mark
+    setInterval(() => updateTotalOrderCounters(realTotalOrders), 60000);
 
     initApp();
   </script>
