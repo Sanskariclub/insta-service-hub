@@ -11,6 +11,9 @@
     // ======================================
   </script>
 
+  <!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Insta Grow Service — Social Media Growth Platform</title>
@@ -67,11 +70,14 @@
     .btn-primary { background: var(--primary-grad); color: #fff; }
     .btn-tg { background: #0088cc; color: #fff; margin-bottom: 12px; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--muted); margin-top: 8px; }
-    .btn-skip {
-      background: none; border: none; color: var(--muted); font-size: 0.84rem;
-      margin-top: 10px; cursor: pointer; text-decoration: underline; width: 100%;
-    }
     .err { color: #dc2626; font-size: 0.84rem; margin-top: 8px; min-height: 18px; }
+
+    /* NEW UPDATED SKIP BUTTON */
+    .btn-skip {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--primary);
+      background: #f0fdfa; color: #0f766e; font-size: 0.92rem; font-weight: 700;
+      margin-top: 10px; cursor: pointer; text-decoration: none;
+    }
 
     .hero-dark {
       background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
@@ -150,10 +156,21 @@
       background: #f8fffe; border: 1px solid var(--border); border-radius: 10px;
       padding: 10px 12px; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;
     }
-    .desc-box {
-      background: #f0fdfa; border-radius: 10px; padding: 10px; font-size: 0.8rem;
-      color: #334155; white-space: pre-line; margin-top: 8px; line-height: 1.5;
+
+    /* NEW SERVICE DETAILS CARD CSS */
+    .srv-details-card {
+      background: #f8fffe; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-top: 10px;
     }
+    .srv-details-title { font-size: 0.86rem; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+    .srv-stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .srv-stat small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .srv-stat b { display: block; font-size: 0.8rem; color: var(--dark); margin-top: 2px; }
+    .srv-notes { list-style: none; padding: 0; margin: 0; }
+    .srv-notes li { font-size: 0.78rem; color: #334155; padding: 3px 0; line-height: 1.4; }
 
     /* Info / Landing Sections */
     .sec-tag {
@@ -371,9 +388,24 @@
           ⚠️ This platform is currently under maintenance. Please choose Instagram or Telegram services for instant delivery.
         </div>
 
+        <!-- UPDATED: Category + Service + Details Card -->
+        <label>Category</label>
+        <select id="catSelect" onchange="renderServiceDropdown()"></select>
+
         <label>Service</label>
         <select id="srvSelect" onchange="updateOrderCalc()"></select>
-        <div class="desc-box" id="srvDesc"></div>
+
+        <div class="srv-details-card" id="srvDetailsCard">
+          <div class="srv-details-title">Service Details</div>
+          <div class="srv-stats-grid">
+            <div class="srv-stat"><small>⏳ Starts</small><b id="sdStarts">-</b></div>
+            <div class="srv-stat"><small>🚀 Speed/K</small><b id="sdSpeed">-</b></div>
+            <div class="srv-stat"><small>🔄 Refill</small><b id="sdRefill">-</b></div>
+            <div class="srv-stat"><small>📉 Drop rate</small><b id="sdDrop">-</b></div>
+            <div class="srv-stat"><small>✨ Quality</small><b id="sdQuality">-</b></div>
+          </div>
+          <ul class="srv-notes" id="sdNotes"></ul>
+        </div>
 
         <label>Link</label>
         <input type="url" id="orderLink" placeholder="https://www.instagram.com/..." />
@@ -679,14 +711,13 @@
   <script>
     const SKIP_KEY = "smm_skip_until";
     const TOKEN_KEY = "smm_token";
-    const MAINTENANCE_PLATFORMS = ["youtube", "facebook"]; // Maintenance mode
+    const MAINTENANCE_PLATFORMS = ["youtube", "facebook"];
 
     // Auto-growing Total Orders (increases +50 to +100 every 15 minutes)
     const ORDER_BASE = 54820;
-    const ORDER_EPOCH_MS = Date.UTC(2026, 11, 30, 0, 0, 0); // 30 Dec 2026
+    const ORDER_EPOCH_MS = Date.UTC(2026, 11, 30, 0, 0, 0);
     function getDisplayTotalOrders(realOrders = 0) {
       const slot = Math.max(0, Math.floor((Date.now() - ORDER_EPOCH_MS) / (15 * 60 * 1000)));
-      // Deterministic +50 to +100 jump per 15-min slot so refresh won't jump backwards
       let extra = 0;
       for (let i = 1; i <= Math.min(slot, 5000); i++) {
         extra += 50 + ((i * 37) % 51);
@@ -710,6 +741,7 @@
       btn.parentElement.classList.toggle("open");
     }
 
+    // Backend constants (ensure aapke code me defined hain)
     document.getElementById("botOtpLink").href = `https://t.me/${BOT_USERNAME}?start=login`;
     document.getElementById("tgChannelLink").href = `https://t.me/${SUPPORT_USER}`;
     document.getElementById("supportLink").href = `https://t.me/${SUPPORT_USER}`;
@@ -717,7 +749,7 @@
     document.getElementById("upiTxt").textContent = UPI_ID;
     document.getElementById("qrImg").src = QR_IMAGE_URL;
 
-    // Auto-login when opened from Telegram bot (runs BEFORE reading token)
+    // Auto-login when opened from Telegram bot
     (function checkTelegramAutoLogin() {
       const params = new URLSearchParams(window.location.search);
       const tgToken = params.get("tg_token");
@@ -735,6 +767,7 @@
     let realTotalOrders = 0;
     let services = [];
     let activePlat = "All";
+    let activeCat = "All";
     let pendingPage = null;
 
     function isLoginSkipped() {
@@ -907,6 +940,7 @@
           updateTotalOrderCounters(realTotalOrders);
         }
         renderPlatforms();
+        renderCategories();
         renderServiceDropdown();
         renderServicesList();
       } catch (e) {}
@@ -944,6 +978,7 @@
       } catch (e) {}
     }
 
+    // UPDATED: Platforms, Categories & Dropdown
     function renderPlatforms() {
       const plats = ["All", ...new Set(services.map(s => s.platform))];
       document.getElementById("platPills").innerHTML = plats.map(p => {
@@ -952,17 +987,38 @@
       }).join("");
     }
 
-    function setPlat(p) { activePlat = p; renderPlatforms(); renderServiceDropdown(); }
+    function renderCategories() {
+      const catSel = document.getElementById("catSelect");
+      if (!catSel) return;
+      const cats = [...new Set(services
+        .filter(s => activePlat === "All" || s.platform === activePlat)
+        .map(s => s.category || s.platform)
+      )];
+      catSel.innerHTML = `<option value="All">All Categories</option>` +
+        cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      activeCat = "All";
+    }
+
+    function setPlat(p) {
+      activePlat = p;
+      renderPlatforms();
+      renderCategories();
+      renderServiceDropdown();
+    }
 
     function renderServiceDropdown() {
       const q = document.getElementById("srvSearch").value.toLowerCase();
+      const catSel = document.getElementById("catSelect");
+      activeCat = catSel ? catSel.value : "All";
+
       const filtered = services.filter(s =>
         (activePlat === "All" || s.platform === activePlat) &&
-        (s.name.toLowerCase().includes(q) || s.platform.toLowerCase().includes(q))
+        (activeCat === "All" || (s.category || s.platform) === activeCat) &&
+        (s.name.toLowerCase().includes(q) || String(s.id).toLowerCase().includes(q) || s.platform.toLowerCase().includes(q))
       );
       document.getElementById("srvSelect").innerHTML = filtered.map(s => {
         const m = isMaintPlatform(s.platform);
-        return `<option value="${s.id}" ${m ? 'disabled' : ''}>[${s.platform}] ${s.name} — ${m ? 'Under Maintenance' : '₹' + s.rate + '/1K'}</option>`;
+        return `<option value="${s.id}" ${m ? 'disabled' : ''}>#${s.id} — ${s.name} — ${m ? 'Maintenance' : '₹' + s.rate + '/1K'}</option>`;
       }).join("");
       updateOrderCalc();
     }
@@ -986,7 +1042,16 @@
       }
 
       if (!srv) return;
-      document.getElementById("srvDesc").textContent = srv.desc;
+      document.getElementById("sdStarts").textContent = srv.starts || "Instant";
+      document.getElementById("sdSpeed").textContent = srv.speed || "Fast";
+      document.getElementById("sdRefill").textContent = srv.refill || "No Refill";
+      document.getElementById("sdDrop").textContent = srv.drop || "Low Drop";
+      document.getElementById("sdQuality").textContent = srv.quality || "Standard";
+
+      const icons = ["⚡", "🔗", "⚠️"];
+      const lines = String(srv.desc || "").split("\n").filter(Boolean);
+      document.getElementById("sdNotes").innerHTML = lines.map((l, i) => `<li>${icons[i] || "•"} ${l}</li>`).join("");
+
       document.getElementById("minMaxBar").textContent = `Min: ${srv.min} - Max: ${srv.max}`;
       const qty = parseInt(document.getElementById("orderQty").value) || 0;
       document.getElementById("chargeTxt").textContent = "₹" + ((qty / 1000) * srv.rate).toFixed(2);
@@ -1187,7 +1252,6 @@
       }
     })();
 
-    // Live check every 1 minute so Total Orders updates automatically on each 15-min mark
     setInterval(() => updateTotalOrderCounters(realTotalOrders), 60000);
 
     initApp();
